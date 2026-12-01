@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 6 · Software-Based Self-Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab-manual page, left table of contents on wide screens, single column on phones */
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --fg:#1b2230; --muted:#5a6475; --rule:#dde1e8;
+  --accent:#1d4e89; --accent-soft:#e7eef8; --signal:#b4570b; --signal-soft:#fbf0e4;
+  --code-bg:#f1f3f7; --code-fg:#1b2230; --k:#7a2e8f; --s:#2b7a3d; --c:#7b8494; --n:#b4570b; --t:#1d4e89;
+  --display:"IBM Plex Serif",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --paper:#181d26; --fg:#e3e7ee; --muted:#9aa4b5; --rule:#2c3442;
+  --accent:#8db6ea; --accent-soft:#1d2a3d; --signal:#f0a35e; --signal-soft:#2e2318;
+  --code-bg:#11151c; --code-fg:#dfe4ec; --k:#d39ae6; --s:#8fd19e; --c:#7d889a; --n:#f0a35e; --t:#8db6ea; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --paper:#181d26; --fg:#e3e7ee; --muted:#9aa4b5; --rule:#2c3442;
+  --accent:#8db6ea; --accent-soft:#1d2a3d; --signal:#f0a35e; --signal-soft:#2e2318;
+  --code-bg:#11151c; --code-fg:#dfe4ec; --k:#d39ae6; --s:#8fd19e; --c:#7d889a; --n:#f0a35e; --t:#8db6ea; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:24px 64px}
+@media (min-width:1000px){.wrap{grid-template-columns:240px minmax(0,1fr)}}
+nav.toc{display:none}
+@media (min-width:1000px){nav.toc{display:block;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:13px}}
+nav.toc .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid var(--rule)}
+nav.toc a.h3{padding-left:22px;font-size:12px}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent);border-left-color:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:12px}
+button{font:500 13px var(--body);color:var(--accent);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)} button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+article{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding-inline:clamp(16px,4vw,48px);padding-block:clamp(20px,4vw,44px);min-width:0}
+article>*{max-width:76ch} article>.tbl,article>pre{max-width:none}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;line-height:1.25;color:var(--fg)}
+h1{font-size:clamp(26px,4vw,34px);margin:0 0 4px}
+article>h2:first-of-type{margin-top:0}
+h2{font-size:24px;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--rule)}
+h1+h2{border-top:0;padding-top:0;margin-top:0;font-size:19px;font-weight:500;color:var(--muted)}
+h3{font-size:19px;margin:1.9em 0 .5em;color:var(--accent)}
+h4{font-family:var(--body);font-size:15px;font-weight:600;margin:1.6em 0 .4em}
+a{color:var(--accent)}
+p,li{margin:.5em 0}
+code{font:0.88em var(--mono);background:var(--code-bg);padding:.1em .35em;border-radius:4px}
+pre{background:var(--code-bg);color:var(--code-fg);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.tbl{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;font-size:14px;min-width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:8px 10px;vertical-align:top;text-align:left}
+th{font-weight:600;background:var(--accent-soft);color:var(--fg)}
+blockquote{margin:1.2em 0;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 6px 6px 0}
+blockquote p{margin:.35em 0}
+article>blockquote:first-of-type{border-left-color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:8px;font-size:14px}
+p.check{background:var(--signal-soft);border-left:3px solid var(--signal);padding:8px 14px;border-radius:0 6px 6px 0}
+p.check strong:first-child{color:var(--signal);font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+hr{display:none}
+article img{max-width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px;box-sizing:border-box}
+article>p[align]{max-width:none}
+.hljs-keyword,.hljs-built_in,.hljs-literal{color:var(--k)}
+.hljs-string{color:var(--s)} .hljs-comment{color:var(--c);font-style:italic}
+.hljs-number{color:var(--n)} .hljs-type,.hljs-title,.hljs-meta,.hljs-variable{color:var(--t)}
+#status{font-size:12px;color:var(--muted);align-self:center}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc" id="toc" aria-label="Contents"><div class="lbl">Contents</div>
+<a href="#1-objectives-and-prerequisites">1. Objectives and Prerequisites</a>
+<a class="h3" href="#11-why-this-lab">1.1 Why this lab</a>
+<a class="h3" href="#12-what-you-will-be-able-to-do-at-the-end-of-this-lab">1.2 What you will be able to do at the end of this lab</a>
+<a class="h3" href="#13-theory-you-must-have-clear-lecture-slides">1.3 Theory you must have clear (lecture slides)</a>
+<a href="#2-files-and-workspace-provided">2. Files and Workspace Provided</a>
+<a class="h3" href="#21-the-repository">2.1 The repository</a>
+<a class="h3" href="#22-the-core">2.2 The core</a>
+<a class="h3" href="#23-the-testbench">2.3 The testbench</a>
+<a class="h3" href="#24-scripts">2.4 Scripts</a>
+<a class="h3" href="#25-z01x-functional-fault-simulation">2.5 Z01X: functional fault simulation</a>
+<a href="#3-guided-workflow">3. Guided Workflow</a>
+<a class="h3" href="#part-0--set-up">Part 0 — Set-up</a>
+<a class="h3" href="#part-a--where-the-program-lives">Part A — Where the program lives</a>
+<a class="h3" href="#part-b--from-reset-to-main-and-back">Part B — From reset to main and back</a>
+<a class="h3" href="#part-c--a-first-test-program">Part C — A first test program</a>
+<a class="h3" href="#part-d--the-same-program-on-the-netlist">Part D — The same program on the netlist</a>
+<a class="h3" href="#part-e--four-faults-by-hand">Part E — Four faults by hand</a>
+<a class="h3" href="#part-f--z01x-the-same-four-faults-then-all-of-them">Part F — Z01X: the same four faults, then all of them</a>
+<a class="h3" href="#part-g--where-the-undetected-faults-are">Part G — Where the undetected faults are</a>
+<a class="h3" href="#part-h--a-better-test-for-the-shifter">Part H — A better test for the shifter</a>
+<a href="#4-wrap-up-and-discussion">4. Wrap-up and Discussion</a>
+<a class="h3" href="#41-what-you-have-seen">4.1 What you have seen</a>
+<a class="h3" href="#42-questions-for-discussion">4.2 Questions for discussion</a>
+<a class="h3" href="#43-self-check-can-you-do-it-without-a-tool">4.3 Self-check: can you do it without a tool?</a>
+<a class="h3" href="#44-habits-for-the-next-labs">4.4 Habits for the next labs</a>
+<a class="h3" href="#45-troubleshooting">4.5 Troubleshooting</a>
+<a href="#5-optional-exercises-and-further-study">5. Optional Exercises and Further Study</a>
+<a class="h3" href="#e1--atpg-patterns-as-instructions">E1 — ATPG patterns as instructions</a>
+<a class="h3" href="#e2--add-and-sub">E2 — ADD and SUB</a>
+<a class="h3" href="#e3--a-march-test-for-the-register-file">E3 — A March test for the register file</a>
+<a class="h3" href="#e4--the-whole-core">E4 — The whole core</a>
+<a class="h3" href="#e5--your-student-id">E5 — Your student ID</a>
+<a href="#appendix--risc-v-registers-and-instructions-used-in-this-lab">Appendix — RISC-V registers and instructions used in this lab</a></nav>
+  <main style="min-width:0">
+    <article id="doc"><h1 id="testing-and-fault-tolerance-01rkzyg--laboratory-6">Testing and Fault Tolerance (01RKZYG) — Laboratory 6</h1>
+<h2 id="software-based-self-test-and-functional-fault-simulation">Software-Based Self-Test and Functional Fault Simulation</h2>
+<blockquote>
+<p><strong>Course:</strong> 01RKZYG – Testing and Fault Tolerance, Politecnico di Torino<br />
+<strong>Working directory:</strong> <code>~/lab6</code>, a clone of the CVW repository · every run writes into <code>~/lab6/run</code><br />
+<strong>Tools:</strong> Siemens Questa (<code>vsim</code>), as in Labs 1 and 5; Synopsys Design Compiler (<code>dc_shell</code>), as in Lab 3; Synopsys Z01X (<code>zoix</code>), new; the RISC-V GNU toolchain (<code>riscv64-unknown-elf-*</code>)<br />
+<strong>Structure:</strong> two sessions. Session 1: Parts 0–E. Session 2: Parts F–H. The exercises of Section 5 are optional</p>
+</blockquote>
+<hr />
+<h2 id="1-objectives-and-prerequisites">1. Objectives and Prerequisites</h2>
+<h3 id="11-why-this-lab">1.1 Why this lab</h3>
+<p>In Labs 2–5 the processor of a chip would have been tested like any other logic block: scan chains, ATPG patterns or an LBIST, all through test hardware added to the design. A processor can also <strong>test itself</strong>: it runs a program written to activate faults in its own units and to make their effects visible. This is <strong>software-based self-test (SBST)</strong>, a kind of functional test. It needs no test hardware, it runs at the speed of the chip, and it can be repeated in the field, for example at every power-on of a car's control unit.</p>
+<p>Three questions come with it:</p>
+<ol type="1">
+<li><strong>How does an instruction test a fault?</strong> The fault must be activated by the values the program produces, and its effect must reach a point that somebody observes.</li>
+<li><strong>How good is a test program?</strong> For a structural test the ATPG gives the coverage. For a program you need a <strong>functional fault simulator</strong>: it runs the program on the gate-level netlist once for each fault. Here you use Synopsys Z01X.</li>
+<li><strong>How do you write a better one?</strong> By choosing the operands, by making the results observable, and by checking that the test fits in the time available.</li>
+</ol>
+<p>The processor of this lab is <strong>CORE-V Wally (CVW)</strong>, an open-source RISC-V core developed by Harvey Mudd College and the OpenHW Foundation, configured as a small RV32I core. You will clone it, synthesize it, write small test programs in assembly, run them on the RTL and on the netlist, inject faults by hand, and finally grade and improve the programs with Z01X.</p>
+<h3 id="12-what-you-will-be-able-to-do-at-the-end-of-this-lab">1.2 What you will be able to do at the end of this lab</h3>
+<ol type="1">
+<li><strong>Read</strong> a linker script and an ELF file (<code>readelf</code>, <code>objdump</code>): where the code, the test data and the results of a test program live.</li>
+<li><strong>Explain</strong> the start-up code of a bare-metal test program and how it reports PASS or FAIL.</li>
+<li><strong>Write</strong> a data-driven test program (a loop over a table of operands) and <strong>compute</strong> its test length in clock cycles.</li>
+<li><strong>Read</strong> the processor bus in a waveform: instruction fetches, loads and stores, address and data phases.</li>
+<li><strong>Predict</strong>, for a stuck-at fault, whether a program detects it on the bus, makes the test fail, or misses it; <strong>check</strong> with a fault injected by hand.</li>
+<li><strong>Run</strong> a functional fault simulation with Z01X and <strong>read</strong> its results: fault classes, prime and total faults, coverage by block; <strong>validate</strong> it against cases you know.</li>
+<li><strong>Improve</strong> a test program for a unit: operands, observability of the results (a store per result or a signature), test length.</li>
+</ol>
+<h3 id="13-theory-you-must-have-clear-lecture-slides">1.3 Theory you must have clear (lecture slides)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Concept used in this lab</th>
+<th>Where it is in the course material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functional test: two definitions; black-box test of a module</td>
+<td><em>07 – Functional test</em>, slides 3–17</td>
+</tr>
+<tr>
+<td>SBST: principle, how a test program works, test architecture, key aspects (memories, activation, result collection)</td>
+<td><em>07</em>, slides 22–37</td>
+</tr>
+<tr>
+<td>Test program generation: manual methods, unit-oriented methods, adder and multiplier, ATPG patterns turned into instructions</td>
+<td><em>07</em>, slides 38–47</td>
+</tr>
+<tr>
+<td>In-field test, test at start-up and during operation, functionally untestable faults</td>
+<td><em>07</em>, slides 75–84</td>
+</tr>
+<tr>
+<td>A test program for the adder from ATPG vectors; test of an ALU with a signature and its duration</td>
+<td><em>Exercises – Functional test</em>, #2 and #3</td>
+</tr>
+<tr>
+<td>Stuck-at faults, equivalent faults and collapsing</td>
+<td><em>03 – The stuck-at fault model</em> (Lab 1)</td>
+</tr>
+<tr>
+<td>Fault simulation, fault classes, test and fault coverage</td>
+<td><em>04 – ATPG</em> (Lab 2)</td>
+</tr>
+<tr>
+<td>Signatures and aliasing</td>
+<td><em>10 – LFSRs</em>, slides 35–57 (Lab 5)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prerequisites:</strong> from Lab 1, <code>force</code> in Questa; from Lab 3, what Design Compiler does with an RTL description; from Lab 5, signatures and aliasing; for the optional exercise E1, your TestMAX command files of Lab 2 (<code>atpg_c6288.tcl</code> and the masks and constraints of Parts B and C). The RISC-V instructions used in this lab are in the Appendix.</p>
+<hr />
+<h2 id="2-files-and-workspace-provided">2. Files and Workspace Provided</h2>
+<h3 id="21-the-repository">2.1 The repository</h3>
+<p>The core and every script of the lab are in a public Git repository: the branch <code>tft_lab</code> of <code>cad-polito-it/cvw</code>, a copy of CVW to which the course has only <strong>added</strong> files. You clone the version of this year (the tag <code>tft_lab-2026-27</code>), so that everybody works on the same files. The Nangate45 cell library cannot be published on GitHub: it comes from Moodle, in <code>lab6.zip</code>, together with this guide.</p>
+<pre class="text"><code>~/lab6/
+├── src/ config/                CVW: RTL and configurations (do not edit)
+├── config/derivlist_polito.txt the core of the course: syn_polito_rv32e
+├── testbench/cvw_tb.sv         testbench: the core and a memory on its bus
+├── testbench/waves.tcl         the waveform window (signals and groups)
+├── sbst/                       test programs: start-up, linker script, Makefile, the programs of the lab
+│   └── vectors/                ready tables of operands
+├── zoix/                       Z01X: fault lists (.sff), strobes (strobe.sv), fault simulation script (fsim.fmsh)
+├── synthDC/scripts/            Design Compiler script of the course
+├── atpg/                       optional exercise E1 (TestMAX)
+├── lib/                        Nangate45 files, from lab6.zip
+├── gate/                       the netlist, written by the synthesis
+├── run/                        every result, in a folder per run (created by the scripts)
+├── bin/run_cvw.py              the launcher behind the scripts
+└── *.sh                        the scripts of §2.4</code></pre>
+<h3 id="22-the-core">2.2 The core</h3>
+<p><code>syn_polito_rv32e</code> is CVW configured as small as possible for this lab (<code>config/derivlist_polito.txt</code>):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instruction set</td>
+<td>RV32I + Zicsr: 32-bit integer instructions, no multiply/divide, no compressed instructions</td>
+<td>every instruction you need for the tests, nothing more</td>
+</tr>
+<tr>
+<td>Pipeline</td>
+<td>five stages: fetch, decode, execute, memory, writeback</td>
+<td>as in the computer architecture courses</td>
+</tr>
+<tr>
+<td>Memory interface</td>
+<td>one AHB-Lite bus for instructions and data, no cache; 32-bit data, 34-bit address</td>
+<td>everything the core does is visible on its bus</td>
+</tr>
+<tr>
+<td>Reset vector</td>
+<td><code>0x80000000</code></td>
+<td>where the program starts</td>
+</tr>
+<tr>
+<td>Register file</td>
+<td>31 registers of 32 bits, built from latches</td>
+<td></td>
+</tr>
+<tr>
+<td>Memory protection (PMP)</td>
+<td>none</td>
+<td>half of the faults of the core would be there, and no program of this lab reaches them</td>
+</tr>
+</tbody>
+</table></div>
+<p>Synthesis keeps the hierarchy of the core: the ALU (<code>ieu/dp/alu</code>) with its adder and shifter, and the register file (<code>ieu/dp/regf</code>) are separate modules in the netlist, so you can name them in fault lists and find them in reports.</p>
+<h3 id="23-the-testbench">2.3 The testbench</h3>
+<p><code>testbench/cvw_tb.sv</code> contains one core, RTL or gate-level, and a memory model on its bus that answers every access in the same cycle. It loads the program, releases the reset, and writes three things in the folder of the run:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stores.log</code></td>
+<td>one line per <strong>store</strong> on the bus: time (ps), address, data, byte mask</td>
+</tr>
+<tr>
+<td><code>register_writes.log</code></td>
+<td>one line per clock cycle in which a register is written: time, register, value</td>
+</tr>
+<tr>
+<td><code>core.evcd</code></td>
+<td>gate level only: the values on every port of the core, cycle by cycle (extended VCD), for Z01X</td>
+</tr>
+</tbody>
+</table></div>
+<p>The program ends by writing a word to the <strong>mailbox</strong> <code>tohost</code> (address <code>0x80040000</code>): the value 1 means PASS. The testbench then prints <code>CVW PASS: exit=0 cycles=&lt;n&gt;</code>. Any other value prints <code>CVW FAIL</code>. It also stops the simulation with an error if the core accesses an address outside the memory, or after 100 000 cycles (<code>CVW TIMEOUT</code>).</p>
+<h3 id="24-scripts">2.4 Scripts</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Script</th>
+<th>What it does</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bash run_synthesis.sh [--check]</code></td>
+<td>Design Compiler: maps the core to Nangate45, writes <code>gate/syn_polito_rv32e/</code> (netlist, cell models, reports in <code>run/synth/&lt;time&gt;/</code>)</td>
+<td>the fault simulation needs the netlist; <code>--check</code> only checks tools and library</td>
+</tr>
+<tr>
+<td><code>bash compile_sbst.sh [MAIN=&lt;file&gt;.S]</code></td>
+<td>assembles and links the start-up code and the main program (default <code>main.S</code>)</td>
+<td>writes <code>sbst/sbst.elf</code> and the memory image <code>sbst/sbst.hex</code>, plus <code>sbst.objdump</code>, <code>sbst.sections</code>, <code>sbst.symbols</code>, <code>sbst.map</code></td>
+</tr>
+<tr>
+<td><code>bash run_rtl_nogui.sh</code> · <code>bash run_rtl_gui.sh</code></td>
+<td>Questa on the RTL, without or with the waveform window</td>
+<td>does the program do what you expect?</td>
+</tr>
+<tr>
+<td><code>bash run_gate_nogui.sh</code> · <code>bash run_gate_gui.sh</code></td>
+<td>Questa on the netlist; the batch run also writes <code>core.evcd</code></td>
+<td>the stimulus for Z01X</td>
+</tr>
+<tr>
+<td><code>... --do-file &lt;file&gt;</code></td>
+<td>executes your Questa commands before the run (e.g. <code>force</code>)</td>
+<td>Part E; a run with a do-file never becomes the stimulus of Z01X</td>
+</tr>
+<tr>
+<td><code>bash run_zoix_fsim.sh [--faults &lt;file&gt;.sff]</code></td>
+<td>Z01X on the last fault-free gate-level run: compile, replay, fault simulation, report; default fault list <code>zoix/faults.sff</code> (the ALU)</td>
+<td>how many faults the program detects</td>
+</tr>
+<tr>
+<td><code>python3 bin/run_cvw.py clean</code></td>
+<td>deletes <code>run/</code> and the compiled program; keeps sources and netlist</td>
+<td>free disk space</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every run creates its own folder <code>run/&lt;tool&gt;/&lt;date-time&gt;/</code>, so nothing is overwritten. The scripts also refuse to use results that are older than their sources: if you edit a program and forget to recompile, or run Z01X on a stale gate-level run, they stop with a message that says what to run first (§4.5).</p>
+<h3 id="25-z01x-functional-fault-simulation">2.5 Z01X: functional fault simulation</h3>
+<p>Z01X runs in three steps, all started by <code>run_zoix_fsim.sh</code> in a new folder <code>run/zoix/&lt;date-time&gt;/</code> (<em>Z01X Manufacturing Assurance User Guide</em>):</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compile</td>
+<td><code>zoix</code> with the netlist, the cell models and <code>strobe.sv</code>; <code>+delay_mode_fault</code></td>
+<td>builds the simulator <code>zoix.sim</code>; combinational cells with zero delay, flip-flops with unit delay</td>
+</tr>
+<tr>
+<td>Replay</td>
+<td><code>zoix.sim +vcd+file+stimulus.evcd +vcd+dut+... +vcd+verify</code></td>
+<td>applies the inputs recorded in the eVCD to the core and checks that its outputs are the recorded ones. Must end with <strong>0 mismatches</strong>: otherwise Z01X does not simulate the circuit you simulated in Questa</td>
+</tr>
+<tr>
+<td>Fault simulation</td>
+<td><code>fmsh -load fsim.fmsh</code></td>
+<td>reads the fault list (<code>.sff</code>), simulates the good and the faulty machines together, and compares them at every <strong>strobe</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Then <code>fault_report</code> writes the results. In the run folder:</p>
+<ul>
+<li><code>fault_simulation.log</code> ends with the summary: number of faults and coverage, in two columns, <strong>Prime</strong> and <strong>Total</strong>;</li>
+<li><code>sim.rpt</code> lists every fault with its class;</li>
+<li><code>cvw_coverage_hierarchical.sff</code> gives the same results block by block.</li>
+</ul>
+<p>The <strong>fault list</strong> is a Standard Fault Format file. <code>zoix/faults.sff</code> contains:</p>
+<pre class="text"><code>FaultGenerate
+{
+    NA [0,1] { PORT &quot;wallypipelinedcore_gate.ieu.dp.alu.**&quot; }
+}</code></pre>
+<p>which means: stuck-at-0 and stuck-at-1 (<code>[0,1]</code>) on every cell pin (<code>PORT</code>) below the ALU instance (<code>**</code>), initially Not Attempted (<code>NA</code>). <code>zoix/</code> also has <code>faults_adder.sff</code>, <code>faults_shifter.sff</code>, <code>faults_regfile.sff</code> and <code>faults_core.sff</code>.</p>
+<p>The <strong>strobes</strong> are in <code>zoix/strobe.sv</code>: every 10 ns, 2 ns after each rising clock edge, Z01X compares the outputs of the core on the AHB bus (<code>HADDR</code>, <code>HWDATA</code>, <code>HWSTRB</code>, <code>HWRITE</code>, <code>HTRANS</code> and the other control signals). A fault is <strong>detected</strong> when a strobed output differs between the good and the faulty machine. Classes you will meet: <strong>DD</strong> (detected; Z01X then drops the fault from the simulation), <strong>ND</strong> (not detected), <strong>PD</strong> (possibly detected: the faulty value is unknown), and the untestable classes <strong>UU</strong> (unused), <strong>UT</strong> (tied to a constant), <strong>UB</strong> (blocked by a constant), which are excluded from the test coverage.</p>
+<hr />
+<h2 id="3-guided-workflow">3. Guided Workflow</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Part</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>Set-up</td>
+</tr>
+<tr>
+<td>1</td>
+<td>A</td>
+<td>Where the program lives</td>
+</tr>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>From reset to <code>main</code> and back</td>
+</tr>
+<tr>
+<td>1</td>
+<td>C</td>
+<td>A first test program</td>
+</tr>
+<tr>
+<td>1</td>
+<td>D</td>
+<td>The same program on the netlist</td>
+</tr>
+<tr>
+<td>1</td>
+<td>E</td>
+<td>Four faults by hand</td>
+</tr>
+<tr>
+<td>2</td>
+<td>F</td>
+<td>Z01X: the same four faults, then all of them</td>
+</tr>
+<tr>
+<td>2</td>
+<td>G</td>
+<td>Where the undetected faults are</td>
+</tr>
+<tr>
+<td>2</td>
+<td>H</td>
+<td>A better test for the shifter</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Self-assessment quiz.</strong> On the course page on Moodle you find the quiz <em>Lab 6 - Software-based self-test</em>, with one section for each part of this guide. It is <strong>not graded</strong>: you can answer as many times as you want, and each answer comes with an explanation.</p>
+<hr />
+<h3 id="part-0--set-up">Part 0 — Set-up</h3>
+<p>Download <code>lab6.zip</code> from the course page on Moodle (the cell library, this guide, and a spare netlist), then clone the repository and start the synthesis:</p>
+<pre class="console"><code>$ cd ~
+$ git clone --depth 1 --branch tft_lab-2026-27 https://github.com/cad-polito-it/cvw lab6
+$ cd ~/lab6
+$ unzip ~/Downloads/lab6.zip            # use the folder where your browser saved the file
+$ export PATH=/opt/riscv-2023.10.18/bin:$PATH
+$ latest() { ls -d run/$1/*/ | tail -1; }
+$ bash run_synthesis.sh --check
+$ bash run_synthesis.sh &gt; synth.log 2&gt;&amp;1 &amp;</code></pre>
+<ul>
+<li><code>--depth 1</code> downloads only the files of the tag, not the whole history of CVW.</li>
+<li>Git then prints a note about a <em>detached HEAD</em>: it is normal when you clone a tag (a fixed version, not a branch you work on), and you will not commit anything in this lab.</li>
+<li><code>unzip</code> puts the Nangate files into <code>lib/</code>, where the synthesis looks for them.</li>
+<li><code>export PATH=...</code> lets you call the RISC-V tools by name in this terminal. Do it again in every new terminal.</li>
+<li><code>latest questa/rtl</code> prints the folder of the last RTL run, and the same for <code>questa/gate</code> and <code>zoix</code>. You will use it to open the files of a run.</li>
+<li>The synthesis runs in the background (<code>&amp;</code>) and writes its output to <code>synth.log</code>. You need the netlist only from Part D, so go on with Parts A–C meanwhile.</li>
+</ul>
+<p class="check"><strong>Checkpoint 0.</strong> <code>--check</code> prints <code>File/tool preflight passed</code>; later, <code>tail -3 synth.log</code> ends with <code>Synthesis installed in .../gate/syn_polito_rv32e</code>. If the synthesis fails, ask the instructor; to go on, copy the spare netlist of the zip: <code>cp -r fallback/gate .</code></p>
+<hr />
+<h3 id="part-a--where-the-program-lives">Part A — Where the program lives</h3>
+<p>A test program needs memory for three things: the code, the <strong>test data</strong> (constant operands, read only) and the <strong>results</strong> (written by the program, read by whoever checks the test). The <strong>linker script</strong> <code>sbst/link.ld</code> decides where each goes.</p>
+<p><strong>Predict first.</strong> Read the <code>MEMORY</code> and <code>SECTIONS</code> blocks of <code>sbst/link.ld</code>.</p>
+<ol type="1">
+<li>What are the first and the last address of the regions <code>instrram</code> and <code>dataram</code>?</li>
+<li>In which region are the sections <code>.TEST_RODATA</code> and <code>.TEST_DATA</code>? Why does it make sense to put them there?</li>
+</ol>
+<p>Now build the skeleton program (<code>main.S</code> and the start-up files) and look at what the linker did:</p>
+<pre class="console"><code>$ bash compile_sbst.sh
+$ riscv64-unknown-elf-readelf -W -S sbst/sbst.elf
+$ riscv64-unknown-elf-readelf -W -s sbst/sbst.elf | grep -E &quot;TEST_|tohost&quot;</code></pre>
+<p><code>readelf -S</code> lists the sections with their address and size; <code>readelf -s</code> lists the symbols. The build saves the same outputs in <code>sbst/sbst.sections</code> and <code>sbst/sbst.symbols</code>, and the memory map in <code>sbst/sbst.map</code>.</p>
+<ol start="3" type="1">
+<li>Start and size of <code>.TEST_RODATA</code> and <code>.TEST_DATA</code>.</li>
+<li>Values of <code>__TEST_DATA_START</code> and <code>__TEST_DATA_END</code>. How are they related to the section <code>.TEST_DATA</code>, and what are they for?</li>
+<li>Address of <code>tohost</code>. Which section is it in?</li>
+</ol>
+<p class="check"><strong>Checkpoint A.</strong> Your answers to questions 1 and 2 agree with the <code>readelf</code> output; <code>.TEST_DATA</code> starts at <code>0x80040010</code>. <em>Quiz: section A.</em></p>
+<hr />
+<h3 id="part-b--from-reset-to-main-and-back">Part B — From reset to <code>main</code> and back</h3>
+<p>Before the first test instruction runs, the <strong>start-up code</strong> (<code>sbst/crt0.S</code>) must put the processor in a known state; after the last one, somebody must learn whether the test passed.</p>
+<p><strong>Predict first.</strong> Read <code>sbst/crt0.S</code>, <code>sbst/sbst_boot.S</code>, <code>sbst/main.S</code> and <code>sbst/vectors.S</code>.</p>
+<ol type="1">
+<li>Write the chain of calls from the first instruction executed after reset to <code>main</code>, and what happens when <code>main</code> returns.</li>
+<li><code>_start</code> writes 0 into all 31 registers, although <code>main</code> does not read most of them. Why is that necessary for this lab? (Think of the gate-level simulation and of Z01X.)</li>
+<li>What happens if the program executes an illegal instruction? (Look at <code>mtvec</code> and <code>vectors.S</code>.)</li>
+<li>Which value does <code>_exit</code> write to <code>tohost</code> when <code>main</code> returns 0?</li>
+</ol>
+<p>Check with the disassembly, then run the skeleton on the RTL:</p>
+<pre class="console"><code>$ grep -E &quot;&lt;(_start|_sbst_boot|main|_exit)&gt;&quot; sbst/sbst.objdump
+$ bash run_rtl_nogui.sh
+$ head -5 $(latest questa/rtl)register_writes.log</code></pre>
+<ol start="5" type="1">
+<li>Addresses of <code>_start</code>, <code>_sbst_boot</code> and <code>main</code>. Which one is the reset vector?</li>
+<li>How many cycles does the skeleton take?</li>
+</ol>
+<p class="check"><strong>Checkpoint B.</strong> The simulation prints <code>CVW PASS: exit=0 cycles=316</code>; the first register writes are zeros, written by <code>_start</code>. <em>Quiz: section B.</em></p>
+<hr />
+<h3 id="part-c--a-first-test-program">Part C — A first test program</h3>
+<p>This is the SBST of the slides (<em>07</em>, slides 24–28) in its simplest form: load two operands, add them, store the sum where the outside can see it. <code>sbst/add_test.S</code> does it for every pair of a table:</p>
+<pre class="asm"><code>main:
+    la   t0, add_vectors        # first pair of the table (.TEST_RODATA)
+    la   t1, add_vectors_end
+    la   t2, add_results        # first result (.TEST_DATA)
+1:  beq  t0, t1, 2f             # end of the table?
+    lw   a0, 0(t0)              # operand A
+    lw   a1, 4(t0)              # operand B
+    add  a2, a0, a1
+    sw   a2, 0(t2)              # the sum goes on the bus
+    addi t0, t0, 8
+    addi t2, t2, 4
+    j    1b
+2:  li   a0, 0                  # return 0: PASS
+    ret</code></pre>
+<p>The loop is fixed. The only file you edit is the table, <code>sbst/add_vectors.inc</code>: ten pairs of 32-bit words, <code>.word A, B</code>, plus the option <code>OBSERVE</code> that you will use in Part H.</p>
+<p><strong>Predict first.</strong> Open <code>sbst/add_vectors.inc</code>.</p>
+<ol type="1">
+<li>Compute the ten 32-bit sums. Mind the carries out of bit 31: they are lost.</li>
+<li>At which address is the first sum stored? (<code>add_results</code> follows the data of <code>sbst_boot.S</code> in <code>.TEST_DATA</code>.)</li>
+</ol>
+<pre class="console"><code>$ bash compile_sbst.sh MAIN=add_test.S
+$ bash run_rtl_nogui.sh
+$ cat $(latest questa/rtl)stores.log</code></pre>
+<ol start="3" type="1">
+<li>Do the stored values agree with your sums? The first line of <code>stores.log</code> is not a sum: which instruction writes it?</li>
+<li>Copy <code>sbst/add_vectors.inc</code> aside, delete the last five pairs, compile and run again; then restore the file and compile again. How many cycles does each pair add? Write the test length as a formula in the number of pairs <em>N</em>. How long is a test with 37 pairs?</li>
+</ol>
+<p><strong>Predict first.</strong> The loop has eight instructions, two loads and one store. On a processor with one instruction per cycle, how many cycles would an iteration take?</p>
+<p>Look at one iteration in the waveform window:</p>
+<pre class="console"><code>$ bash run_rtl_gui.sh</code></pre>
+<p>The window shows four groups of signals (<code>testbench/waves.tcl</code>): the AHB bus, the program counter in the fetch and in the execute stage (<code>PCE</code>), the inputs and outputs of the ALU, and the write port of the register file. In the Transcript window type <code>wave zoom range 2895ns 3235ns</code>: this is the iteration of the third pair, 0xFFFFFFFF + 0xFFFFFFFF.</p>
+<ol start="5" type="1">
+<li>A transfer starts in a cycle where <code>HTRANS</code> is 2. How many transfers does the bus carry in this iteration? How many are instruction fetches (addresses near <code>PCE</code>), loads (addresses in the table) and stores (<code>HWRITE</code> = 1)? One fetch reads an instruction that is never executed: which one, and why?</li>
+<li>When does <code>regf/wd3</code> show 0xFFFFFFFE, and with which <code>regf/a3</code>? Which register is it?</li>
+<li>The store: in which cycle does <code>HADDR</code> show its address, and in which one does <code>HWDATA</code> show the sum? Where is <code>HADDR</code> at that moment?</li>
+<li>During the <code>sw</code>, what does <code>alu/Sum</code> contain? Keep this in mind for Part E.</li>
+</ol>
+<p class="check"><strong>Checkpoint C.</strong> Sums and addresses as you computed them; the test takes 274 + 33·N cycles (604 for ten pairs). In one iteration the bus carries 12 transfers in 33 cycles: instructions and data share the same bus, there is no cache, and each transfer occupies the bus for about three cycles. The data of a store follows its address by one cycle, while the next fetch already drives <code>HADDR</code>. Note that <code>register_writes.log</code> may show the same write for several cycles: the instruction waits in the writeback stage while the bus is busy. <em>Quiz: section C.</em></p>
+<hr />
+<h3 id="part-d--the-same-program-on-the-netlist">Part D — The same program on the netlist</h3>
+<p>Fault simulation works on the netlist, not on the RTL. Check that the synthesis is over, then look at what it produced:</p>
+<pre class="console"><code>$ tail -3 synth.log
+$ grep &quot;Total cell area&quot; run/synth/*/reports/area.rep
+$ grep -n &quot;^module alu\|^module shifter\|^module regfile&quot; gate/syn_polito_rv32e/wallypipelinedcore.sv</code></pre>
+<p><strong>Predict first.</strong> Will the gate-level simulation of <code>add_test.S</code> write the same stores as the RTL? In the same number of cycles?</p>
+<pre class="console"><code>$ bash run_gate_nogui.sh
+$ diff $(ls -d run/questa/rtl/*/ | tail -1)stores.log $(latest questa/gate)stores.log
+$ grep &#39;\$var&#39; $(latest questa/gate)core.evcd | head</code></pre>
+<ol type="1">
+<li>Same cycles and same stores? Why is that expected here?</li>
+<li><code>core.evcd</code> contains the ports of the core. Which ones will Z01X <strong>drive</strong> from this file, and which ones will it <strong>compare</strong>?</li>
+</ol>
+<p class="check"><strong>Checkpoint D.</strong> <code>CVW PASS: exit=0 cycles=604</code>; <code>diff</code> prints nothing; <code>core.evcd</code> exists. The last fault-free gate-level run is the one Z01X will replay. <em>Quiz: section D.</em></p>
+<hr />
+<h3 id="part-e--four-faults-by-hand">Part E — Four faults by hand</h3>
+<p>Before a tool grades thousands of faults, follow four of them yourself. Each is a stuck-at on a named signal of the ALU, forced for the whole simulation with the <code>force</code> command of Lab 1:</p>
+<ul>
+<li><code>alu/Sum</code> is the output of the adder. Remember question C.8: in this core the adder also computes the address of every load and store.</li>
+<li><code>alu/Shift</code> is the output of the shifter. The only shift in the program is the <code>slli</code> of <code>_exit</code>, which computes <code>(status &lt;&lt; 1) | 1</code>.</li>
+</ul>
+<p><strong>Predict first.</strong> For each fault, does the program end with PASS, end with FAIL, or stop? Which stores change: none, only the data, the addresses?</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Fault</th>
+<th>Your prediction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alu/Sum[31]</code> stuck-at-0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>alu/Sum[24]</code> stuck-at-0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>alu/Shift[5]</code> stuck-at-0</td>
+<td></td>
+</tr>
+<tr>
+<td><code>alu/Shift[5]</code> stuck-at-1</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Inject one fault at a time and compare the stores with the fault-free gate-level run of Part D:</p>
+<pre class="console"><code>$ cp $(latest questa/gate)stores.log golden_stores.log
+$ echo &#39;force -freeze {/cvw_tb/dut/ieu/dp/alu/Sum[31]} 0&#39; &gt; inject.do
+$ bash run_gate_nogui.sh --do-file inject.do
+$ diff golden_stores.log $(latest questa/gate)stores.log</code></pre>
+<p>The braces keep Tcl from reading <code>[31]</code> as a command. A run with a do-file is never used by Z01X, so these runs do not change Part F.</p>
+<ol type="1">
+<li>For each fault: outcome, number of stores that change, and what changes in them.</li>
+<li>For <code>Sum[24]</code> stuck-at-0, which four sums are wrong, and why exactly those?</li>
+<li><code>Sum[24]</code> stuck-at-0: is the fault <strong>detected</strong>? By whom, if the program reports PASS?</li>
+<li><code>Shift[5]</code>: why do the two polarities give different results?</li>
+</ol>
+<p>Now look at the second fault in the waveform, on the netlist:</p>
+<pre class="console"><code>$ echo &#39;force -freeze {/cvw_tb/dut/ieu/dp/alu/Sum[24]} 0&#39; &gt; inject.do
+$ bash run_gate_gui.sh --do-file inject.do</code></pre>
+<p>Zoom from 3145 ns to 3235 ns and follow bit 24 from <code>alu/Sum</code> to <code>regf/wd3</code> and to <code>HWDATA</code>.</p>
+<p class="check"><strong>Checkpoint E.</strong> <code>Sum[31]</code> stuck-at-0 stops the simulation at the first access (<code>Address outside configured RAM</code>); <code>Sum[24]</code> stuck-at-0 ends with PASS but four stored sums are wrong; <code>Shift[5]</code> stuck-at-0 changes nothing; <code>Shift[5]</code> stuck-at-1 ends with <code>CVW FAIL: exit mailbox=00000021</code>. <em>Quiz: section E.</em></p>
+<hr />
+<h3 id="part-f--z01x-the-same-four-faults-then-all-of-them">Part F — Z01X: the same four faults, then all of them</h3>
+<p>Z01X does what you did in Part E for every fault of a list at once (§2.5). Run it on the fault-free gate-level run of Part D, with the default fault list (the ALU):</p>
+<pre class="console"><code>$ bash run_gate_nogui.sh
+$ time bash run_zoix_fsim.sh
+$ grep &quot;VCD stimulus completed&quot; $(latest zoix)zoix_logic.log
+$ tail -25 $(latest zoix)fault_simulation.log</code></pre>
+<p>You rerun the gate-level simulation first because the last runs of Part E had a fault: Z01X needs a fault-free stimulus, and refuses a stale one.</p>
+<ol type="1">
+<li>Did the replay end with 0 mismatches? What would a mismatch mean?</li>
+<li>How many faults are in the list, in the column Prime and in the column Total? What is the test coverage in each column?</li>
+</ol>
+<p><strong>Predict first.</strong> Which class will Z01X give to each of the four faults of Part E?</p>
+<p>Z01X names faults by <strong>cell pin</strong>, not by signal. To find the four faults, look for the cells that drive the signals:</p>
+<pre class="console"><code>$ N=gate/syn_polito_rv32e/wallypipelinedcore.sv
+$ awk &#39;/^module alu__363949_DW01_add_4 /,/^endmodule/&#39; $N | grep &quot;(SUM\[31\])\|(SUM\[24\])&quot;
+$ awk &#39;/^module shifter__363949 /,/^endmodule/&#39; $N | grep -B2 &quot;(Y\[5\])&quot;</code></pre>
+<p><code>awk</code> prints only one module of the netlist: the first command the adder of the ALU (instance <code>add_1_root_add_50_2</code>), the second the shifter (instance <code>sh</code>). <code>grep</code> then finds the cells whose output is <code>SUM[31]</code> and <code>SUM[24]</code>, and <code>Y[5]</code> (the cell name is on the line, or just above it). Then search their output pins in the report (replace <code>Uxxx</code> with the cell names you found):</p>
+<pre class="console"><code>$ grep -n &quot;add_1_root_add_50_2.Uxxx.ZN\&quot;\|add_1_root_add_50_2.Uxxx.Z\&quot;&quot; $(latest zoix)sim.rpt
+$ grep -n -B3 &quot;sh.Uxxx.ZN\&quot;&quot; $(latest zoix)sim.rpt</code></pre>
+<ol start="3" type="1">
+<li>Class of each of the four faults. Do they agree with Part E?</li>
+<li>The two faults of the shifter have no line of their own: they appear, with <code>--</code>, under a fault of another cell of the ALU. What does that mean? (<em>03</em>, fault collapsing, and the collapsing rules in the Z01X guide: the output of a cell with a single fanout.) What are the columns Prime and Total, then?</li>
+<li>How long did the whole flow take? Which step takes most of the time?</li>
+</ol>
+<p class="check"><strong>Checkpoint F.</strong> 0 mismatches; the four classes agree with what you saw in Part E (DD, DD, ND, DD); the coverage of the ALU is around 40 %. <em>Quiz: section F.</em></p>
+<hr />
+<h3 id="part-g--where-the-undetected-faults-are">Part G — Where the undetected faults are</h3>
+<p>One coverage number hides where the test is weak. <code>cvw_coverage_hierarchical.sff</code> splits it by block: for each scope, the total number of faults, then how many are not detected (ND) and detected (DD), with their percentage of the total.</p>
+<p><strong>Predict first.</strong> The program of Part C only adds. Inside the ALU, which block will be tested best, and which worst?</p>
+<pre class="console"><code>$ less $(latest zoix)cvw_coverage_hierarchical.sff</code></pre>
+<ol type="1">
+<li>Faults and detected percentage of the adder (<code>add_1_root_add_50_2</code>) and of the shifter (<code>sh</code>).</li>
+</ol>
+<p><strong>Predict first.</strong> The strobes watch all the outputs of the bus. If they watched only the addresses and the control signals, which block would lose more? And if they watched only the written data?</p>
+<p>Copy <code>zoix/strobe.sv</code> aside and delete the two lines with <code>HWDATA</code> and <code>HWSTRB</code>; run Z01X again (it replays the same gate-level run, which is still the last one). Then copy the original back and repeat, deleting instead the lines of <code>HADDR</code> and of the control signals (<code>HWRITE</code>, <code>HSIZE</code>, <code>HBURST</code>, <code>HPROT</code>, <code>HTRANS</code>, <code>HMASTLOCK</code>). Finally restore the file with <code>git checkout zoix/strobe.sv</code>.</p>
+<ol start="2" type="1">
+<li>Detected percentage of adder and shifter with all the strobes, with only addresses and control, with only the data. Explain the result of the shifter with only the addresses.</li>
+</ol>
+<p><strong>Predict first.</strong> The skeleton of Part B has no arithmetic instruction at all. How much of the adder will it detect?</p>
+<p>Build the skeleton (<code>bash compile_sbst.sh</code>, without <code>MAIN</code>), run it on the netlist and grade it with Z01X.</p>
+<ol start="3" type="1">
+<li>Detected percentage of the adder for the skeleton. Explain it with question C.8.</li>
+</ol>
+<p class="check"><strong>Checkpoint G.</strong> With <code>add_test.S</code> the adder is mostly detected and the shifter almost not. With only the address and control strobes the shifter drops to zero, while the adder keeps about two thirds of its faults; with only the data strobes both lose little. The skeleton detects about two thirds of the adder too: through the addresses. <em>Quiz: section G.</em></p>
+<hr />
+<h3 id="part-h--a-better-test-for-the-shifter">Part H — A better test for the shifter</h3>
+<p>Now target the weak block. <code>sbst/shift_test.S</code> applies <code>sll</code>, <code>srl</code> and <code>sra</code> to every pair (value, amount) of <code>sbst/shift_vectors.inc</code>, and stores the three results. Three tables are ready in <code>sbst/vectors/</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shift_sweep.inc</code></td>
+<td>one value, 0x80000001, shifted by every amount from 0 to 31 (32 pairs)</td>
+</tr>
+<tr>
+<td><code>shift_2x6.inc</code></td>
+<td>two values, 0x80000001 and 0x7FFFFFFE, each shifted by 1, 2, 4, 8, 16, 31 (12 pairs)</td>
+</tr>
+<tr>
+<td><code>shift_random16.inc</code></td>
+<td>16 random pairs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Predict first.</strong> Order the three tables by the coverage of the shifter you expect. Which one looks most "systematic", and is that enough?</p>
+<p>For each table:</p>
+<pre class="console"><code>$ cp sbst/vectors/shift_sweep.inc sbst/shift_vectors.inc
+$ bash compile_sbst.sh MAIN=shift_test.S
+$ bash run_gate_nogui.sh
+$ bash run_zoix_fsim.sh --faults zoix/faults_shifter.sff
+$ grep -E &quot;Total Faults|Test Coverage&quot; $(latest zoix)fault_simulation.log</code></pre>
+<ol type="1">
+<li>Cycles and prime test coverage of the shifter for each table. Was your order right? Why is the sweep of one value poor?</li>
+</ol>
+<p>With the random table, change only the line <code>.equ OBSERVE, 1</code> of <code>sbst/shift_vectors.inc</code>:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th><code>OBSERVE</code></th>
+<th>What <code>shift_test.S</code> does with the three results</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>stores each one (as so far)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>nothing: computes them and throws them away</td>
+</tr>
+<tr>
+<td>0</td>
+<td>XORs them into a signature, stored once at the end</td>
+</tr>
+<tr>
+<td>3</td>
+<td>rotates the signature left by one bit, then XORs: a MISR in software (Lab 5)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Predict first.</strong> Order the four options by coverage, and by number of cycles.</p>
+<ol start="2" type="1">
+<li>Cycles and coverage for each option.</li>
+<li>With <code>OBSERVE</code> = 2 the faults are still activated: why are they not detected?</li>
+<li>Why does the plain XOR lose so many faults that the rotation recovers? Think of a stuck-at on one output bit of the shifter: in how many results is that bit wrong, and what does an even number of errors in the same bit do to an XOR?</li>
+<li>What does the signature cost, and what does it save, compared with a store per result?</li>
+</ol>
+<p><strong>Your turn.</strong> Write a table of your own that reaches at least 97 % of the shifter with at most 20 pairs. There is no solution in this guide.</p>
+<p class="check"><strong>Checkpoint H.</strong> The random table beats both systematic ones; without stores the coverage collapses; the XOR signature loses many faults, the rotate-and-XOR signature none, at the price of about eight cycles per result. <em>Quiz: section H.</em></p>
+<hr />
+<h2 id="4-wrap-up-and-discussion">4. Wrap-up and Discussion</h2>
+<h3 id="41-what-you-have-seen">4.1 What you have seen</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A test program needs code, read-only test data and results, each in its region</td>
+<td>Part A</td>
+</tr>
+<tr>
+<td>The start-up code makes the state known; the mailbox reports the verdict</td>
+<td>Part B</td>
+</tr>
+<tr>
+<td>Data-driven SBST: a fixed loop, a table of operands; test length from the number of pairs</td>
+<td>Part C</td>
+</tr>
+<tr>
+<td>One bus for instructions and data: a test instruction costs several cycles</td>
+<td>Part C</td>
+</tr>
+<tr>
+<td>Activation and propagation: a fault is detected only if the program produces the right values and makes the effect reach the bus</td>
+<td>Parts E, G, H</td>
+</tr>
+<tr>
+<td>"Detected" means seen by the observer of the strobes, not reported by the program</td>
+<td>Part E</td>
+</tr>
+<tr>
+<td>The same unit can serve the test infrastructure (addresses, exit code)</td>
+<td>Parts E, G</td>
+</tr>
+<tr>
+<td>Functional fault simulation: replay, good and faulty machines, strobes, classes</td>
+<td>Part F</td>
+</tr>
+<tr>
+<td>Validate a tool on cases you know before trusting its numbers</td>
+<td>Part F</td>
+</tr>
+<tr>
+<td>Prime and total faults: collapsing of equivalent faults</td>
+<td>Part F</td>
+</tr>
+<tr>
+<td>Observability: store, signature, nothing; aliasing of a weak signature</td>
+<td>Part H</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="42-questions-for-discussion">4.2 Questions for discussion</h3>
+<ol type="1">
+<li>SBST needs no test hardware. Which faults of a processor can it never reach? Think of the scan chains, the debug logic, the reset, and the memory protection removed from this core (<em>07</em>, slides 83–84).</li>
+<li>Here the strobes watch the bus every cycle. On a real chip at the end of manufacturing, or in the field, who watches? What does that change in the way the program must report its results?</li>
+<li><code>sbst_boot.S</code> must preserve <code>sp</code>, <code>ra</code> and the callee-saved registers. Why does that matter for a test run during operation, between two tasks of an application?</li>
+<li>The adder is easy to test because the program uses it all the time. Is that good news or bad news for the coverage of a unit that the application rarely uses?</li>
+<li>The test of Part C does not compare its results with expected values. What would it take to make it self-checking, and what would it gain in the field?</li>
+</ol>
+<h3 id="43-self-check-can-you-do-it-without-a-tool">4.3 Self-check: can you do it without a tool?</h3>
+<ol type="1">
+<li>A loop takes 274 + 33·N cycles. How many pairs fit in a test of 2000 cycles?</li>
+<li>Give two operands for which a stuck-at-0 on bit 7 of the sum is activated and propagated to the stored result.</li>
+<li>A stuck-at-1 on bit 0 of the shifter output, and a program whose only shift is <code>slli a0, a0, 1</code> with <code>a0</code> = 0: which value reaches the mailbox?</li>
+<li>Four results 0x01, 0x03, 0x05, 0x07 are compacted by XOR. A stuck-at-0 on bit 0 changes all four. Is the signature wrong? And with a rotation by one bit before each XOR, starting from 0?</li>
+</ol>
+<h3 id="44-habits-for-the-next-labs">4.4 Habits for the next labs</h3>
+<ul>
+<li>Predict a result before reading it: in Part H the systematic tables looked better than the random one.</li>
+<li>Check a tool on a few faults you understand before trusting its percentages (Part F).</li>
+<li>A result that nobody observes is not a test.</li>
+<li>Disk space: each Z01X run keeps about 30 MB in <code>run/zoix/</code>. Delete the runs you no longer need, or use <code>python3 bin/run_cvw.py clean</code>.</li>
+</ul>
+<h3 id="45-troubleshooting">4.5 Troubleshooting</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SBST sources or outputs changed. Run bash compile_sbst.sh first.</code></td>
+<td>you edited a file in <code>sbst/</code> after compiling</td>
+<td>compile again (with the same <code>MAIN=</code>)</td>
+</tr>
+<tr>
+<td><code>Gate trace is stale. Recompile SBST and rerun the gate simulation.</code></td>
+<td>the program, the netlist or the testbench changed after the last gate-level run</td>
+<td><code>bash run_gate_nogui.sh</code>, then Z01X</td>
+</tr>
+<tr>
+<td><code>Missing file: .../latest_gate.json</code></td>
+<td>no fault-free gate-level run yet (runs with <code>--do-file</code> do not count)</td>
+<td><code>bash run_gate_nogui.sh</code></td>
+</tr>
+<tr>
+<td><code>Missing file: .../lib/NangateOpenCellLibrary_typical.db</code></td>
+<td>the files of <code>lab6.zip</code> are not in <code>lib/</code></td>
+<td>extract <code>lab6.zip</code> in <code>~/lab6</code></td>
+</tr>
+<tr>
+<td><code>riscv64-unknown-elf-readelf: command not found</code></td>
+<td><code>PATH</code> not set in this terminal</td>
+<td><code>export PATH=/opt/riscv-2023.10.18/bin:$PATH</code></td>
+</tr>
+<tr>
+<td><code>Address outside configured RAM</code></td>
+<td>the program (or a fault) produced an address outside the memory</td>
+<td>check the addresses in your program; in Part E it is expected</td>
+</tr>
+<tr>
+<td><code>CVW TIMEOUT after 100000 cycles</code></td>
+<td>the program never writes <code>tohost</code>: an endless loop, or a <code>main</code> that never returns</td>
+<td>return from <code>main</code>; never loop forever</td>
+</tr>
+<tr>
+<td>Replay with mismatches</td>
+<td>the eVCD does not come from this netlist</td>
+<td>rerun the gate-level simulation, then Z01X</td>
+</tr>
+<tr>
+<td><code>Disk quota exceeded</code></td>
+<td>too many runs</td>
+<td>delete old folders in <code>run/zoix/</code> and <code>run/questa/</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-optional-exercises-and-further-study">5. Optional Exercises and Further Study</h2>
+<h3 id="e1--atpg-patterns-as-instructions">E1 — ATPG patterns as instructions</h3>
+<p>Slide 45 of <em>07</em> suggests generating the test of the adder with an ATPG and turning each pattern into instructions. Do it with TestMAX:</p>
+<ol type="1">
+<li>Copy the module of the adder from the netlist: <code>awk '/^module alu__363949_DW01_add_4 /,/^endmodule/' gate/syn_polito_rv32e/wallypipelinedcore.sv &gt; atpg/adder.v</code>.</li>
+<li>Write <code>atpg/atpg_adder.tcl</code> from your <code>atpg_c6288.tcl</code> of Lab 2. The cell models are <code>../../gate/syn_polito_rv32e/techLib.v</code>. The adder is 33 bits wide, but look at how the ALU instantiates it: for an <code>add</code>, which inputs are fixed, and which output never reaches the result? Declare them as in Parts B and C of Lab 2. Run it with <code>cd atpg &amp;&amp; ./tmax.sh atpg_adder.tcl</code>.</li>
+<li><code>python3 bin/stil2vectors.py atpg/run/adder.stil sbst/add_vectors.inc 16</code> writes the first 16 patterns as a table. Check the first pair by hand against the STIL file. Then compile <code>add_test.S</code>, run, and grade with <code>zoix/faults_adder.sff</code>.</li>
+<li>Compare 16 ATPG pairs with as many random pairs, and with 37 random pairs (<code>sbst/vectors/add_random16.inc</code> is a start). What does the ATPG know that the random generator does not?</li>
+<li>Remove the constraints and run the ATPG again. What happens to the coverage reported by TestMAX, and to the conversion?</li>
+</ol>
+<h3 id="e2--add-and-sub">E2 — ADD and SUB</h3>
+<p>A <code>sub</code> drives the adder with <code>~rs2</code> and a carry-in of 1. Free the carry-in in the ATPG, convert with <code>stil2vectors.py --addsub</code> (patterns with carry-in 1 become <code>sub</code>s), and run <code>addsub_test.S</code>. Which faults do you recover, and which remain untestable with any program?</p>
+<h3 id="e3--a-march-test-for-the-register-file">E3 — A March test for the register file</h3>
+<p>The register file is a small memory. Write a program that applies a March-like sequence to the 31 registers (write a pattern, read it back through a store, write the complement, and so on), and grade it with <code>zoix/faults_regfile.sff</code>.</p>
+<h3 id="e4--the-whole-core">E4 — The whole core</h3>
+<p>Grade your best program with <code>zoix/faults_core.sff</code> (about a minute). Which blocks stay below 5 %? Are their faults untested, or untestable in this system?</p>
+<h3 id="e5--your-student-id">E5 — Your student ID</h3>
+<p>The 2025 version of this lab started with a routine that splits a hexadecimal number into its digits. Write it for your student ID, store the digits in <code>digit_results</code> (in <code>.TEST_DATA</code>), and check <code>stores.log</code>.</p>
+<hr />
+<h2 id="appendix--risc-v-registers-and-instructions-used-in-this-lab">Appendix — RISC-V registers and instructions used in this lab</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Register</th>
+<th>ABI name</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x0</td>
+<td><code>zero</code></td>
+<td>always 0</td>
+</tr>
+<tr>
+<td>x1</td>
+<td><code>ra</code></td>
+<td>return address</td>
+</tr>
+<tr>
+<td>x2</td>
+<td><code>sp</code></td>
+<td>stack pointer</td>
+</tr>
+<tr>
+<td>x3</td>
+<td><code>gp</code></td>
+<td>global pointer</td>
+</tr>
+<tr>
+<td>x5–x7</td>
+<td><code>t0</code>–<code>t2</code></td>
+<td>temporaries</td>
+</tr>
+<tr>
+<td>x8–x9</td>
+<td><code>s0</code>–<code>s1</code></td>
+<td>saved (callee)</td>
+</tr>
+<tr>
+<td>x10–x17</td>
+<td><code>a0</code>–<code>a7</code></td>
+<td>arguments, return value (<code>a0</code>)</td>
+</tr>
+<tr>
+<td>x18–x27</td>
+<td><code>s2</code>–<code>s11</code></td>
+<td>saved (callee)</td>
+</tr>
+<tr>
+<td>x28–x31</td>
+<td><code>t3</code>–<code>t6</code></td>
+<td>temporaries</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lw rd, off(rs1)</code> · <code>sw rs2, off(rs1)</code></td>
+<td>load / store a 32-bit word at <code>rs1 + off</code> (the adder of the ALU computes the address)</td>
+</tr>
+<tr>
+<td><code>add rd, rs1, rs2</code> · <code>sub</code> · <code>addi rd, rs1, imm</code></td>
+<td>sum, difference, sum with a constant</td>
+</tr>
+<tr>
+<td><code>sll</code> · <code>srl</code> · <code>sra rd, rs1, rs2</code></td>
+<td>shift left, right logical, right arithmetic by <code>rs2[4:0]</code></td>
+</tr>
+<tr>
+<td><code>slli</code> · <code>srli rd, rs1, imm</code></td>
+<td>the same, by a constant</td>
+</tr>
+<tr>
+<td><code>and</code> · <code>or</code> · <code>xor</code> (and <code>andi</code>, <code>ori</code>, <code>xori</code>)</td>
+<td>bitwise logic</td>
+</tr>
+<tr>
+<td><code>beq</code> · <code>bne rs1, rs2, label</code></td>
+<td>branch if equal / not equal</td>
+</tr>
+<tr>
+<td><code>j label</code> · <code>call f</code> · <code>ret</code></td>
+<td>jump; call a function (address in <code>ra</code>); return</td>
+</tr>
+<tr>
+<td><code>la rd, symbol</code> · <code>li rd, value</code></td>
+<td>load an address, load a constant (pseudo-instructions)</td>
+</tr>
+<tr>
+<td><code>.word v1, v2</code> · <code>.equ NAME, value</code></td>
+<td>data words; a constant for the assembler</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+</div>
+</body>
+</html>

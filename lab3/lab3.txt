@@ -237,3 +237,10 @@ TAT (18N+17)					                  881               489         293         132
       full scan (C.2): 100 %, 48 patterns, 932 cycles, 0.7 s;
       
       Full scan: 100% coverage with simple, fast ATPG. Partial scan only if some flip-flops can't be scanned, e.g. they're on a critical timing path or the area is too high (slide 51), accepting a slightly lower coverage and more complex patterns."
+
+### 4.2 Questions for discussion
+   1. It costs timing (the mux delay sits on the funcitonal path), extra pins and design effort. On a real chip, this costs area (a mux in every FF plus chain routing). It costs the costumer in chip price. It costs the designer in effort and timing closure. It gets simpler for test engineer - faster ATPG and high coverage. Lowers test costs. 
+   2. No, as they are small FSMs of only gates, FFs no memories or buses. In a real design you would check for three-state bus enables, memory write enables, asynchronous set/reset and more.
+   3. Sharing is safe when nobody uses the outputs functional value during shift. It is not safe in-system if output drives another chip. 
+   4. For sa faults it is not a problem - sa is a real defect. Fault that only shows up in unreachable states does not affect normal operation. Rejecting a chip for it is overtesting. For delay faults it is a problem - transitions that never happen in normal operation may be slow without mattering, so good chips get rejected. 
+   5. 1 pin for test_se, 3 for scan-ins. Scan-outs are funtional outputs. 

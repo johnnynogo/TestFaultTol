@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 6 · short version</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: lab-manual page, left table of contents on wide screens, single column on phones */
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --fg:#1b2230; --muted:#5a6475; --rule:#dde1e8;
+  --accent:#1d4e89; --accent-soft:#e7eef8; --signal:#b4570b; --signal-soft:#fbf0e4;
+  --code-bg:#f1f3f7; --code-fg:#1b2230; --k:#7a2e8f; --s:#2b7a3d; --c:#7b8494; --n:#b4570b; --t:#1d4e89;
+  --display:"IBM Plex Serif",Georgia,serif; --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --paper:#181d26; --fg:#e3e7ee; --muted:#9aa4b5; --rule:#2c3442;
+  --accent:#8db6ea; --accent-soft:#1d2a3d; --signal:#f0a35e; --signal-soft:#2e2318;
+  --code-bg:#11151c; --code-fg:#dfe4ec; --k:#d39ae6; --s:#8fd19e; --c:#7d889a; --n:#f0a35e; --t:#8db6ea; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --paper:#181d26; --fg:#e3e7ee; --muted:#9aa4b5; --rule:#2c3442;
+  --accent:#8db6ea; --accent-soft:#1d2a3d; --signal:#f0a35e; --signal-soft:#2e2318;
+  --code-bg:#11151c; --code-fg:#dfe4ec; --k:#d39ae6; --s:#8fd19e; --c:#7d889a; --n:#f0a35e; --t:#8db6ea; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:24px 64px}
+@media (min-width:1000px){.wrap{grid-template-columns:240px minmax(0,1fr)}}
+nav.toc{display:none}
+@media (min-width:1000px){nav.toc{display:block;position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:13px}}
+nav.toc .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid var(--rule)}
+nav.toc a.h3{padding-left:22px;font-size:12px}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent);border-left-color:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:12px}
+button{font:500 13px var(--body);color:var(--accent);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)} button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+article{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding-inline:clamp(16px,4vw,48px);padding-block:clamp(20px,4vw,44px);min-width:0}
+article>*{max-width:76ch} article>.tbl,article>pre{max-width:none}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;line-height:1.25;color:var(--fg)}
+h1{font-size:clamp(26px,4vw,34px);margin:0 0 4px}
+article>h2:first-of-type{margin-top:0}
+h2{font-size:24px;margin:2.2em 0 .6em;padding-top:.8em;border-top:1px solid var(--rule)}
+h1+h2{border-top:0;padding-top:0;margin-top:0;font-size:19px;font-weight:500;color:var(--muted)}
+h3{font-size:19px;margin:1.9em 0 .5em;color:var(--accent)}
+h4{font-family:var(--body);font-size:15px;font-weight:600;margin:1.6em 0 .4em}
+a{color:var(--accent)}
+p,li{margin:.5em 0}
+code{font:0.88em var(--mono);background:var(--code-bg);padding:.1em .35em;border-radius:4px}
+pre{background:var(--code-bg);color:var(--code-fg);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.tbl{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;font-size:14px;min-width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:8px 10px;vertical-align:top;text-align:left}
+th{font-weight:600;background:var(--accent-soft);color:var(--fg)}
+blockquote{margin:1.2em 0;padding:10px 16px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 6px 6px 0}
+blockquote p{margin:.35em 0}
+article>blockquote:first-of-type{border-left-color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:8px;font-size:14px}
+p.check{background:var(--signal-soft);border-left:3px solid var(--signal);padding:8px 14px;border-radius:0 6px 6px 0}
+p.check strong:first-child{color:var(--signal);font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+hr{display:none}
+article img{max-width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px;box-sizing:border-box}
+article>p[align]{max-width:none}
+.hljs-keyword,.hljs-built_in,.hljs-literal{color:var(--k)}
+.hljs-string{color:var(--s)} .hljs-comment{color:var(--c);font-style:italic}
+.hljs-number{color:var(--n)} .hljs-type,.hljs-title,.hljs-meta,.hljs-variable{color:var(--t)}
+#status{font-size:12px;color:var(--muted);align-self:center}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc" id="toc" aria-label="Contents"><div class="lbl">Contents</div>
+<a href="#1-cheat-sheet">1. Cheat sheet</a>
+<a class="h3" href="#11-set-up-every-new-terminal-the-last-two-lines">1.1 Set-up (every new terminal: the last two lines)</a>
+<a class="h3" href="#12-scripts">1.2 Scripts</a>
+<a class="h3" href="#13-programs-and-tables-sbst">1.3 Programs and tables (sbst/)</a>
+<a class="h3" href="#14-z01x-runzoixtime">1.4 Z01X (run/zoix/&lt;time&gt;/)</a>
+<a class="h3" href="#15-questa-and-the-netlist">1.5 Questa and the netlist</a>
+<a href="#2-exercises">2. Exercises</a></nav>
+  <main style="min-width:0">
+    <article id="doc"><h1 id="testing-and-fault-tolerance-01rkzyg--laboratory-6-short-version">Testing and Fault Tolerance (01RKZYG) — Laboratory 6 (short version)</h1>
+<h2 id="software-based-self-test-and-functional-fault-simulation-exercises-and-command-cheat-sheet">Software-Based Self-Test and Functional Fault Simulation: exercises and command cheat sheet</h2>
+<blockquote>
+<p><strong>What this is:</strong> the exercises of Lab 6 without the explanations, plus a summary of the scripts and commands. The full guide (<code>lab6_guide.html</code>) explains every step, the reasons behind it and the theory: use it the first time, or whenever something here is not clear.<br />
+<strong>Working directory:</strong> <code>~/lab6</code> (clone of <code>cad-polito-it/cvw</code>, tag <code>tft_lab-2026-27</code>) · all outputs in <code>~/lab6/run</code> · <strong>Tools:</strong> Questa (<code>vsim</code>), Design Compiler, Z01X (<code>zoix</code>), RISC-V GNU toolchain<br />
+<strong>Self-check:</strong> Moodle quiz <em>Lab 6 - Software-based self-test</em>, one section per part.</p>
+</blockquote>
+<hr />
+<h2 id="1-cheat-sheet">1. Cheat sheet</h2>
+<h3 id="11-set-up-every-new-terminal-the-last-two-lines">1.1 Set-up (every new terminal: the last two lines)</h3>
+<pre class="console"><code>$ git clone --depth 1 --branch tft_lab-2026-27 https://github.com/cad-polito-it/cvw ~/lab6
+$ cd ~/lab6 &amp;&amp; unzip ~/Downloads/lab6.zip
+$ export PATH=/opt/riscv-2023.10.18/bin:$PATH
+$ latest() { ls -d run/$1/*/ | tail -1; }      # latest questa/rtl, questa/gate, zoix</code></pre>
+<h3 id="12-scripts">1.2 Scripts</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synthesis (once)</td>
+<td><code>bash run_synthesis.sh --check</code> · <code>bash run_synthesis.sh &gt; synth.log 2&gt;&amp;1 &amp;</code> → <code>gate/syn_polito_rv32e/</code>, reports in <code>run/synth/&lt;time&gt;/reports/</code></td>
+</tr>
+<tr>
+<td>Build a program</td>
+<td><code>bash compile_sbst.sh</code> (skeleton <code>main.S</code>) · <code>bash compile_sbst.sh MAIN=add_test.S</code> → <code>sbst/sbst.{elf,hex,objdump,sections,symbols,map}</code></td>
+</tr>
+<tr>
+<td>RTL simulation</td>
+<td><code>bash run_rtl_nogui.sh</code> · <code>bash run_rtl_gui.sh</code></td>
+</tr>
+<tr>
+<td>Gate-level simulation (stimulus of Z01X)</td>
+<td><code>bash run_gate_nogui.sh</code> · <code>bash run_gate_gui.sh</code></td>
+</tr>
+<tr>
+<td>Your Questa commands before the run</td>
+<td><code>... --do-file inject.do</code> (never used as stimulus of Z01X)</td>
+</tr>
+<tr>
+<td>Fault simulation</td>
+<td><code>bash run_zoix_fsim.sh</code> (ALU) · <code>bash run_zoix_fsim.sh --faults zoix/faults_shifter.sff</code></td>
+</tr>
+<tr>
+<td>Clean</td>
+<td><code>python3 bin/run_cvw.py clean</code> (keeps sources and netlist)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Files of a simulation run (<code>$(latest questa/rtl)</code> or <code>questa/gate</code>): <code>stores.log</code> (time ps, address, data, mask), <code>register_writes.log</code>, <code>core.evcd</code> (gate only). The program passes when it writes 1 to <code>tohost</code> (<code>0x80040000</code>): <code>CVW PASS: exit=0 cycles=&lt;n&gt;</code>.</p>
+<h3 id="13-programs-and-tables-sbst">1.3 Programs and tables (<code>sbst/</code>)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add_test.S</code> + <code>add_vectors.inc</code></td>
+<td>for each pair: <code>lw</code>, <code>lw</code>, <code>add</code>, <code>sw</code></td>
+</tr>
+<tr>
+<td><code>shift_test.S</code> + <code>shift_vectors.inc</code></td>
+<td>for each pair (value, amount): <code>sll</code>, <code>srl</code>, <code>sra</code>, three stores</td>
+</tr>
+<tr>
+<td><code>addsub_test.S</code> + <code>addsub_vectors.inc</code></td>
+<td>E2: a table for <code>add</code>, a table for <code>sub</code></td>
+</tr>
+<tr>
+<td><code>vectors/*.inc</code></td>
+<td>ready tables: <code>add_handpicked</code>, <code>add_random16</code>, <code>shift_sweep</code>, <code>shift_2x6</code>, <code>shift_random16</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>In a table: <code>.word A, B</code> per pair; <code>.equ OBSERVE, n</code> with 1 = store each result, 2 = no store, 0 = XOR signature, 3 = rotate-left-by-one then XOR, 4 = sum signature.</p>
+<h3 id="14-z01x-runzoixtime">1.4 Z01X (<code>run/zoix/&lt;time&gt;/</code>)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zoix_logic.log</code></td>
+<td><code>VCD stimulus completed with 0 mismatches</code></td>
+</tr>
+<tr>
+<td><code>fault_simulation.log</code></td>
+<td>last lines: <code>Total Faults</code>, classes, <code>Test Coverage</code>, columns Prime and Total</td>
+</tr>
+<tr>
+<td><code>sim.rpt</code></td>
+<td>one line per prime fault: <code>&lt;...&gt; class 0|1 {PORT "pin"}</code>; equivalent faults below it with <code>--</code></td>
+</tr>
+<tr>
+<td><code>cvw_coverage_hierarchical.sff</code></td>
+<td>per scope: total, ND, DD (with % of the total)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fault list: <code>NA [0,1] { PORT "wallypipelinedcore_gate.&lt;scope&gt;.**" }</code>. Strobes: <code>zoix/strobe.sv</code>, every 10 ns, AHB outputs. Classes: DD detected, ND not detected, PD possibly detected, UU/UT/UB untestable.</p>
+<h3 id="15-questa-and-the-netlist">1.5 Questa and the netlist</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stuck-at on a signal for the whole run</td>
+<td><code>force -freeze {/cvw_tb/dut/ieu/dp/alu/Sum[24]} 0</code> (in a do-file)</td>
+</tr>
+<tr>
+<td>Zoom (Transcript)</td>
+<td><code>wave zoom range 2895ns 3235ns</code></td>
+</tr>
+<tr>
+<td>Cell that drives a port bit</td>
+<td><code>awk '/^module alu__363949_DW01_add_4 /,/^endmodule/' gate/syn_polito_rv32e/wallypipelinedcore.sv | grep "(SUM\[24\])"</code></td>
+</tr>
+<tr>
+<td>Sections, symbols, disassembly</td>
+<td><code>riscv64-unknown-elf-readelf -W -S|-s sbst/sbst.elf</code> · <code>less sbst/sbst.objdump</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-exercises">2. Exercises</h2>
+<p><strong>Part 0.</strong> Clone, extract <code>lab6.zip</code>, set <code>PATH</code>, start the synthesis in the background.</p>
+<p><strong>Part A.</strong> From <code>sbst/link.ld</code>: limits of <code>instrram</code> and <code>dataram</code>; region of <code>.TEST_RODATA</code> and <code>.TEST_DATA</code>, and why. Build the skeleton; with <code>readelf</code>: start and size of both sections, <code>__TEST_DATA_START</code>/<code>_END</code>, <code>tohost</code>.</p>
+<p><strong>Part B.</strong> From <code>crt0.S</code>, <code>sbst_boot.S</code>, <code>main.S</code>, <code>vectors.S</code>: chain of calls to <code>main</code> and back; why all registers are written with 0; what an illegal instruction does; the value written to <code>tohost</code>. Check with <code>sbst.objdump</code>; run the skeleton on the RTL (cycles).</p>
+<p><strong>Part C.</strong> Compute the ten sums of <code>add_vectors.inc</code> and the address of the first one. Build <code>add_test.S</code>, run on the RTL, read <code>stores.log</code> (what is the first store?). Five pairs instead of ten: cycles per pair, formula, 37 pairs. In the waveform (third pair, 2895–3235 ns): transfers on the bus and their kind, the discarded fetch, the register write of the sum, address and data of the store, <code>alu/Sum</code> during the <code>sw</code>.</p>
+<p><strong>Part D.</strong> After the synthesis: area, modules <code>alu</code>, <code>shifter</code>, <code>regfile</code>. Gate-level run of <code>add_test.S</code>: cycles, <code>diff</code> of the stores with the RTL; ports in <code>core.evcd</code>.</p>
+<p><strong>Part E.</strong> Predict, then inject one at a time with <code>--do-file</code>: <code>alu/Sum[31]</code> sa0, <code>alu/Sum[24]</code> sa0, <code>alu/Shift[5]</code> sa0, <code>alu/Shift[5]</code> sa1. Outcome (PASS, FAIL, stop), stores that change. Follow <code>Sum[24]</code> sa0 in the waveform on the netlist.</p>
+<p><strong>Part F.</strong> Fault-free gate-level run, then Z01X on the ALU: mismatches, faults Prime and Total, coverage. Find the cells of <code>SUM[31]</code>, <code>SUM[24]</code>, <code>Y[5]</code> and the class of the four faults in <code>sim.rpt</code>. Why do the faults of the shifter appear under another cell?</p>
+<p><strong>Part G.</strong> Hierarchical report: adder and shifter. Strobes: only addresses and control, only data. The skeleton: how much of the adder, and why.</p>
+<p><strong>Part H.</strong> <code>shift_test.S</code> with <code>shift_sweep</code>, <code>shift_2x6</code>, <code>shift_random16</code>: cycles and coverage of the shifter (<code>--faults zoix/faults_shifter.sff</code>). With the random table, <code>OBSERVE</code> = 1, 2, 0, 3: cycles and coverage; why no store detects nothing, why XOR loses what the rotation keeps. Your table: at least 97 % with at most 20 pairs.</p>
+<p><strong>Optional.</strong> E1: ATPG of the adder with TestMAX (constraints and masks as in Lab 2), <code>bin/stil2vectors.py</code>, coverage against random pairs; without constraints. E2: carry-in free, <code>--addsub</code>, <code>addsub_test.S</code>. E3: March test of the register file (<code>faults_regfile.sff</code>). E4: the whole core (<code>faults_core.sff</code>). E5: the digits of your student ID.</p>
+</article>
+  </main>
+</div>
+</body>
+</html>

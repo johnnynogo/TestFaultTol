@@ -1,0 +1,24 @@
+# Lab 4: Transition-Delay Faults and Scan Compression
+
+## Part A - Transition-Delay Faults and Launch on Shift (b06)
+### A.1
+### A.2
+### A.3
+
+
+## Part B - Launch on Capture, and the Launch Modes Compared (b06)
+### B.1
+### B.2
+### B.3
+
+
+## Part C - Scan Compression on b12
+### C.1
+### C.2
+### C.3
+### C.4
+
+
+## Part D - How Much Compression?
+### D.1
+### D.2
