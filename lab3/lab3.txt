@@ -33,7 +33,8 @@
 ### A.3 Basic-scan ATPG on a full-scan design
     I think test coverage close to 100%
     TAT = (N+1) * L+N, where L=9 -> TAT = 10N + 9
-    Table filled on paper
+    Table filled on paper:
+      no constraint || 432 || 432 || 0 || 0 || 0 || 0 (0/0) || 17 (17/0) || 100.00% || 100.00% || 199
 
 ### Q.A.3
     1. The ATPG now works because the have the scan flip-flops - every FF now has a PPI that one can load and a PPO that one can read from through the chain. ATPG now only has to solve combinational logic
@@ -56,7 +57,7 @@
        We have 3 gates with 3 I/O each = 9, including the D we have total of 10 pins. TOTAL=20. This is a lower bound, could be more faults further back. 
     2. X costs most. With 0, cell holds 0, lose only faults that needs state[0]=1, v.v. With X we cant use any value and it will also propagate. 
        X costs more than OX (in OX you load the cell normally, but whatever is captured on D in unknown) because Q of statereg drives more gates, OX only loses its small region that drives D. 
-    3. 0X is close to X+OX. XX is less than X+OX, OX losses are included in X
+    3. 0X is close to 0+OX. XX is less than X+OX, OX losses are included in X
     4. Many more faults are lost, because state_reg[2:0] is the whole state of the FSM, and almost all the logic depends on it (for control) or feeds it (for observation).
 
 
@@ -69,8 +70,170 @@ Checkpoint: previously had 432 DT, now have 408, predicted at least decrease 20 
                 - 'sa0 U43/I2': U43's output does fan out (via n23 to U38), so you rightly left it out. But to excite this fault, the state must be state = 010, and in that state n4 = 0, which blocks U38. So the only open path left is through U21 to state_reg[0].
                 - 'sa0 U42/I3': same as above.
 
+   state_reg[0] OX || 432 || 408 || 0 || 0 || 24 || 0 (0/0) || 17 (17/0) || 94.44% || 94.44% || 199
+   For 0x: state_reg[0] 0X || 432 || 350 || 0 || 0 || 82 || 0 (0/0) || 11 (11/0) || 81.02% !! 81.02% || 133
+
+Checkpoint (second run): No errors. 0x loses more faults than OX - 0x we have 350 faults, with OX we have 408 faults.
+
 
 ### B.3 All the settings with a script
+   './sweep_cells.sh' outputs:
+       Setting                            #faults      DT    PT    UD     AU     ND (NC/NO)   pats (basic/fast) test_cov fault_cov  cycles
+         01_none                                432     432     0     0      0      0 (0/0)     17 (17/0)  100.00%  100.00%     199
+         02_state0=0                            432     372     0     0     60      0 (0/0)     10 (10/0)   86.11%   86.11%     122
+         03_state0=1                            432     355     0     0     77      0 (0/0)     10 (10/0)   82.18%   82.18%     122
+         04_state0=X                            432     224     0     0    208      0 (0/0)     10 (10/0)   51.85%   51.85%     122
+         05_state0=OX                           432     408     0     0     24      0 (0/0)     17 (17/0)   94.44%   94.44%     199
+         06_state0=0X                           432     350     0     0     82      0 (0/0)     11 (11/0)   81.02%   81.02%     133
+         07_state0=1X                           432     333     0     0     99      0 (0/0)     10 (10/0)   77.08%   77.08%     122
+         08_state0=XX                           432     218     0     0    214      0 (0/0)      9 (9/0)   50.46%   50.46%     111
+         09_state0-2=0                          432     217     0     2    213      0 (0/0)      5 (5/0)   50.47%   50.23%      67
+         10_state0-2=1                          432     225     0     9    198      0 (0/0)      5 (5/0)   53.19%   52.08%      67
+         11_state0-2=X                          432     111     0     0    321      0 (0/0)      4 (4/0)   25.69%   25.69%      56
+         12_state0-2=OX                         432     356     0     0     76      0 (0/0)     15 (15/0)   82.41%   82.41%     177
+         13_state0-2=0X                         432     191     0     0    241      0 (0/0)      5 (5/0)   44.21%   44.21%      67
+         14_state0-2=1X                         432     189     0     0    243      0 (0/0)      5 (5/0)   43.75%   43.75%      67
+         15_state0-2=XX                         432     111     0     0    321      0 (0/0)      4 (4/0)   25.69%   25.69%      56
+
+   1. Rank based on best test and fault coverage: 0, 1, x. Since X is always loaded with X, it will potentially propagate to more gates compared to OX that has no restriction on what is loaded - X makes a cells Q uncontrollable, Q could feed many gates. OX hides the D, which is fed by only a small region. 
+   2. Prediction: "0X is close to 0+OX" - 0X lost 432-350=82, 0+OX lost 432-372=60 + 432-408=24 => 84. Close. 
+                  "XX is less than X+OX" - XX lost 432-218=214, X+OX lost 432-224=208 + 432-408=24 => 232. XX is indeed less than X+OX.
+      For 0: faults observable only at statereg0 can still be excited. 
+      For X: faults cannot be excited.
+   3. No rows has PT faults. 
+   4. Because more registers are loaded with constraints - more propagation, more losses. state0-2 is the whole FSM state registers, so all logic either feeds it or uses it. Thus constraining all of these removes almost the whole circuit. 
 
 
 ### B.4  Why one fault is not detected
+   After 'grep': "62:  NAND_GATE U51 ( .I1(state[0]), .I2(state[2]), .O(n32) );"
+
+   1. AN (atpg_untestable-not_detected). The excitation. 
+   2. state0 and state2 drives U51 (NAND). One of them must have a 0. With XX, none of them is set to 0, thus cant excite the fault. 
+   3. Thought it would be "No it is not detected.", but grep shows it is detected. only reg0 is XX, while reg2 can be loaded with 0, this gives output of U51 as 1 - fault is excited. 
+
+## Part C — Scan Insertion with Design Compiler, One and More Chains
+
+### C.1
+   Prediction: 
+      - Running the .dc command gave 17 sequential cells - the chain will need 17 scan cells. 
+      - Dont know which ports will be added. 
+      - Yes area will grow with more scan cells. 
+   Results:
+      - 17 FF_D_RST_SCAN - every FF becomes scan cell.
+      - Two ports were added, similarly to b06. test_si and test_se. we use functional output, similarly to b06.
+      - Area did not grow - number of cells does not grow, the 17 FFs are replaced
+      
+      ScanChain "1" {
+        ScanLength 17;
+        ScanIn "test_si";
+        ScanOut "v_out[3]";}
+
+   1. test_si and test_se were added. The scan-out is functional output. Same as b06.
+   2. Did not see area grow, as I thought it would. No cells were replaced or added when running that grep, as the 17 FFs in the b10.v are replaced by scan FFs. So the pdt2002 does ignore mux of scan cell. On a real chip the overhead (a few %) depends on the share of flip-flops in the design and on the routing of the chain and of SE.
+
+### C.2
+   Predict:
+      - Predict that this will have 72 more faults (from the extra pins in scan cells, 4*17 and the 2 new ports test_si and test_se which can each have sa0 and sa1), so 1124+72=1196 faults, because of the extra pins.
+      - Predict 100% test coverage
+      - No clue about test cycles - supposed to use TAT with L=17: TAT=18N+17.
+      - Summary: atpg_b10_scan    1196    1196     0     0      0      0 (0/0)     48 (48/0)  100.00%  100.00%     932
+      - Table
+         b10	                                 #faults	test coverage	#patterns	test cycles 	run time
+         no scan, full-sequential ATPG (Lab 2)	1124	   91.10 %	      32	         416	         37  s
+         full scan, basic-scan ATPG					1196     100.0 %        48          932            0.7 s
+
+   Checkpoint:
+
+
+### C.3
+   Prediction:
+      - L = ceiling(N_ff / N_C), where for b10 (17 flip-flops): 1 chain gives 17, 2 chains give 9 (9 + 8), and 4 chains give 5 (5 + 4 + 4 + 4).
+   Result: 
+      - b10, 1 chain     1196    1196     0     0      0      0 (0/0)     48 (48/0)  100.00%  100.00%     932
+      - b10, 4 chains    1206    1206     0     0      0      0 (0/0)     48 (48/0)  100.00%  100.00%     344
+   Checkpoint:
+      - from run/scan4.spf
+            ScanChain "1" {
+               ScanLength 5;}
+            ScanChain "2" {
+               ScanLength 4;}
+            ScanChain "3" {
+               ScanLength 4;}
+            ScanChain "4" {
+               ScanLength 4;}
+      - report_scan_chains
+            chain             group  length  input_pin           output_pin
+            ----------------  -----  ------  ------------------  ------------------
+            1                 sg0         5  test_si1            cts               
+            2                 sg0         4  test_si2            test_so2          
+            3                 sg0         4  test_si3            v_out[3]          
+            4                 sg0         4  test_si4            test_so4          
+      - Yes still 48 patterns, Cycles are now 344 compared to previously 932. 
+      - design   chains  longest  faults test_cov   pats TAT_formula tool_cycles
+         b10           1       17    1196  100.00%     48        881        932
+         b10           2        9    1198  100.00%     49        499        551
+         b10           4        5    1206  100.00%     48        293        344
+         b12           1      121    6656  100.00%    107      13175      13285
+         b12           2       61    6660  100.00%    106       6633       6742
+         b12           4       31    6668  100.00%    110       3551       3664
+
+                                             b10, 1 chain	   b10, 2	   b10, 4	   b12, 1	   b12, 2	   b12, 4
+longest chain						               17                9           5           121         61          31
+#patterns (more, fewer, about the same?)		48                49          48				107         106         110
+TAT (18N+17)					                  881               489         293         13275       6633        3551
+   
+   1. TAT from 1-4 chains is almost divided by 4. With 17 FFs, the 4 chains cant be equal - we have 5,4,4,4.
+   2. test_cov does not depend on number of chains, they are all 100%. Number of patterns does depend, but not by much. the ATPG works on the combinational logic with the same PPIs and PPOs, and how they're grouped into chains only changes how bits are shifted in, not which values are needed. Small differences come from the compaction and fill heuristics, not from the chains.
+   3. More chains means less time.  I think i count 8 ports - test_si1–test_si4 (4), test_so1–test_so3 (3) and test_se (1).
+   4. With one chain, b12 reaches 100 % test coverage in 0.7 s (or something) of ATPG and 344 test cycles. Without scan, full-sequential ATPG would take hours, because the 121 flip-flops can only be reached through the primary I/Os over many clock cycles. Scan makes the problem combinational, so the ATPG is fast and the coverage complete
+
+## Part D - Partial Scan and Fast-Sequential ATPG
+
+### D.1
+   1. voto2_reg and last_r_reg are used in two FFs and some gates. 
+         61:  NAND_GATE U11 ( .I1(voto2), .I2(n15), .O(n14) );
+         78:  OR_GATE U28 ( .I1(n38), .I2(last_r), .O(n37) );
+         113:  INV_GATE U63 ( .I1(voto2), .O(n16) );
+         138:  AND5_GATE U88 ( .I1(n61), .I2(n18), .I3(n96), .I4(voto1), .I5(voto2), .O(n89) );
+         168:  NAND_GATE U116 ( .I1(last_r), .I2(n119), .O(n117) );
+   2. Both, first one because you cant load, second one because you cant unload.
+   3. 10 ≈ 4: coverage stops growing once the number of cycles exceeds how many the circuit actually needs (its sequential depth). More cycles beyond that don't help.
+
+### D.2
+   Results: 
+      - full scan                        1196    1196     0     0      0      0 (0/0)     48 (48/0)  100.00%  100.00%     932
+      - partial scan, basic-scan ATPG    1188    1013     0     0    175      0 (0/0)     36 (36/0)   85.27%   85.27%     630
+ 
+   Checkpoint:
+      - "ScanLength 15;" when "grep -E "ScanLength" run/b10_partial.spf"
+      - Yes we see: report_nonscan_cells -summary
+                    Nonscan cell summary: #DFF=2  #DLAT=0  #RAM_outs=0  tla_usage_type=none
+      - Test coverage is 85.27% for partial compared to 100% for full.
+      - Dont have 17 cells. 
+
+### D.3
+   Prediction:
+      - no idea. 
+      - no idea. 
+      - better coverage. 
+   Some results:
+      - atpg_b10_partial        1188    1013     0     0    175      0 (0/0)     36 (36/0)   85.27%   85.27%     630
+      - atpg_b10_partial_cc4    1188    1162     4     0      3     19 (3/16)     52 (36/16)   97.98%   97.98%     940
+      - capture_cycles          #faults      DT    PT    UD     AU     ND (NC/NO)   pats (basic/fast)   test_cov fault_cov  cycles   time_s
+         0                      1188       1013     0     0    175      0 (0/0)     36 (36/0)           85.27%   85.27%     630        1
+         2                      1188       1096     7     0     84      1 (0/1)     47 (36/11)          92.55%   92.55%     828        1
+         4                      1188       1162     4     0      3     19 (3/16)     52 (36/16)         97.98%   97.98%     940        0
+         10                     1188       1172     1     0      2     13 (1/12)     52 (36/16)         98.70%   98.70%     965        1
+   
+   1. with 2 capture cycles: 11 fast-sequential patterns, +7% coverage.
+      with 4 capture cycles: 16 fast-sequential patterns, +13% coverage.
+      with 10 capture cycles: 16 fast-sequential patterns, +13% coverage.
+      -> few patterns and higher coverage, so the prediction was right.
+
+   2. It varies between 2-4 multiclock_captures between two load_unload, and the POs are compared only in the last one. The fault effect on the logic feeding voto2_reg is first captured into voto2_reg, which is not in the chain and cannot be unloaded. A second capture cycle is needed to move it from voto2 through the logic into a scan cell or a PO, where it can be observed (slide 50).
+   3. It grew minimally. "Fast-sequential depth results: control=1(184), observe=2(68), detect=3(67), CPU time=0.00 sec" - a non-scan cell needs at most 1 cycle to control, 2 to observe and 4 to detect a fault. So 3–4 capture cycles are enough, and going from 4 to 10 adds nothing. That's why the coverage barely grew.
+   4. 16 faults are still not detected. They are on U9, U7, U73, U75 and more gates. In addition to voto2_reg, last_r_reg - slide 52 from 06: "unscannable FFs are normally untested"
+   5. no scan (Lab 2): 91.10 %, 32 patterns, 416 cycles, 37 s ATPG;
+      full scan (C.2): 100 %, 48 patterns, 932 cycles, 0.7 s;
+      
+      Full scan: 100% coverage with simple, fast ATPG. Partial scan only if some flip-flops can't be scanned, e.g. they're on a critical timing path or the area is too high (slide 51), accepting a slightly lower coverage and more complex patterns."

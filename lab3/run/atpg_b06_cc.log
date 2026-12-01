@@ -39,7 +39,7 @@ run_build_model b06
  End build model: #primitives=80, CPU_time=0.00 sec, Memory=0MB
  ------------------------------------------------------------------------------
  Begin learning analyses...
- End learning analyses, total learning CPU time=0.00 sec.
+ End learning analyses, total learning CPU time=0.01 sec.
  ------------------------------------------------------------------------------
 set_drc ../b06_scan.spf
 add_cell_constraints OX 1 -position 4
