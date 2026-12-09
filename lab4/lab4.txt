@@ -2,8 +2,102 @@
 
 ## Part A - Transition-Delay Faults and Launch on Shift (b06)
 ### A.1
+    1. A slow to rise fault on a node means that a 0->1 transition is delayed. When the node has to rise, it stays at 0 when it is captured - it goes wrong because of speed. A single vector cant detect it because a single vector allows the node value to settle, in additon a vector might not excite the fault. One needs V1 that sets the node to 0/1 and then a V2 that excites that node so that it transistions to 1/0.
+
+    2. When the str node still holds old value (0) during the capture value, it behaves like sa0 in that cycle. V1 must set that node to 0, then V2 must excite it (set it to one), and propagate it to an observation point, i.e. V2 must detect a sa0 node. 
+    
+    3. Since transition faults are placed on the same sites as s-a faults, we can expect 432 str/stf (transition) faults.
+
 ### A.2
+    FAULT: str U51/O   (U51 = NAND(state[0], state[2]), output net n32)
+    V1 (must set n32 = 0):
+        state[0] = 1  AND  state[2] = 1
+    V2 (must set n32 = 1, and propagate):
+        set:        state[0] = 0  OR  state[2] = 0
+        propagate through at least one gate fed by n32:
+            U27 = NAND(n31, n32)  ->  needs n31 = 1
+            U33 = NOR (n32, n7)   ->  needs n7 = 0, i.e. state[1] = 1
+            U50 = OR  (n32, state[1]) -> needs state[1] = 0
+    LOS (V2 cell = V1 value of previous cell in chain):
+        V2 state[0] = V1 enable_count  -> free, load 0       -> state[0] = 0 in V2  OK
+        V2 state[1] = V1 state[0] = 1  -> forced to 1        -> U50 closed, U33 open  OK
+        V2 state[2] = V1 state[1]      -> free
+        No cell needs two values at once.
+        VERDICT: YES
+    LOC, PIs held:
+        V2 = next state F(V1), V1 = 101 or 111; needs next-state logic.
+        VERDICT: ?
+    LOC, PIs may change:
+        Same as above; the fault needs no input transition.
+        VERDICT: ?
+
+    FAULT: str U30/I2 (U30 = NAND(n12, n7 = NOT state[1]))
+    V1 (must set n7 = 0):
+        U30/I2=0 -> state[1]=1
+    V2 (must set n7 = 1 and propagate):
+        set : state[1] = 0
+        propagate through U30 itsel first (fault is on its input):
+            U30 = NAND(n12, n7) -> needs n12 = 1 -> state[0] = 0 AND state[2] = 0
+        then U28 = NAND(n33, n34) -> needs n34 = 1
+    LOS (V2 cell = V1 value of previous cell in chain):
+        V2 state[0] = V1 enable_count -> free, load 0             -> OK
+        V2 state[1] = V1 state[0]     -> free, load 0             -> OK
+        V2 state[2] = V1 state[1] = 1 (forced by V1) -> needs 0   -> CONFLICT
+        V1 state[1] must be 1 (start transition) and 0 (open U30) at once.
+        VERDICT: NO
+    LOC, PIs held
+        V2 = next state F(V1), V1 = 010, 011, 110 or 111; needs next-state logic.
+        VERDICT: ?
+    LOC, PIs may change
+        Same as above; the fault needs no input transition. 
+        VERDICT: ?
+
+    FAULT: str U33/O (U33 = NOR(n32, n7 = NOT state[1]))
+    V1 (must set n13 = 0):
+        U33/O=0 -> n32 = 1 or n7 = 1
+                -> state[0] = 0 OR state[2] = 0 OR state[1] = 0
+                -> any state except "111"
+    V2 (must set n13 = 1 and propagate):
+        set : n32 = 0 and n7 = 0
+              state[0] = 1 AND state[2] = 1 AND state[1] = 1
+        propagate through at least one gate fed by n13
+            U14 = OR(cont_eql, n13) -> needs cont_eql = 0
+            U32 = OR(n13, eql)      -> needs eql = 0
+    LOS (V2 cell = V1 value of previous cell in chain):
+        V2 state[0] = V1 enable_count -> free, load 1 -> OK
+        V2 state[1] = V1 state[0]     -> can load 1   -> OK
+        V2 state[2] = V1 state[1]     -> can load 1   -> OK
+        V1 state[2] free -> load 0 -> V1 = "011" -> V1 condition OK
+        VERDICT: YES
+    LOC, PIs held
+        V2 must be 111, reached in one clock from V1 != 111. Unknown without next-state logic.
+        VERDICT: ?
+    LOC, PIs may change
+        Same as above
+        VERDICT: ?
+
+    FAULT: str eql (primary input) 
+    V1 (must set eql = 0)
+    V2 (must set eql = 1 and propagate):
+        set : eql = 1
+        propagate through at least one gate fed by eql
+            U32 = OR(n13, eql)   -> needs n13 = 0
+                                 -> n32 = 1 OR n7 = 1
+                                 -> state[0] = 0 OR state[2] = 0 OR state[1] = 0
+            (Other gates were U11, U19, U36, U37, U44)
+    LOS (V2 cell = V1 value of previous cell in chain):
+        PIs forced separately in V1 and V2 -> eql 0 -> 1 possible  -> OK
+        V2 state[0] = V1 enable_count -> load 0 -> V2 != 111      -> OK
+        VERDICT: YES
+    LOC, PIs held
+        eql must stay the same in V1 and V2 -> no 0->1 transition
+        VERDICT: NO
+    LOC, PIs may change			
+        V1 = 101, eql = 0 -> next state 001 (!= 111, U32 open); eql -> 1 in V2
+        VERDICT: YES
+
 ### A.3
+    Prediction: lower, i think there will be some problems based on the stuff we did in A2. The patterns will be basic-scan, from user manual. No clue about amount of stuck-at patterns
 
 
 ## Part B - Launch on Capture, and the Launch Modes Compared (b06)
