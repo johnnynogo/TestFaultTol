@@ -1,0 +1,315 @@
+
+                             Synopsys TestMAX (TM) 
+                                  TetraMAX (R)
+
+               Version V-2023.12-SP1 for linux64 - Jan 16, 2024  
+
+                    Copyright (c) 1996 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+
+ Tcl mode is on by default. Use -notcl to run in native mode.
+ Executing startup file "/usr/local/synopsys/syn/V-2023.12-SP1/admin/setup/tmaxtcl.rc".
+read_netlist ../pdt2002.v -format verilog -insensitive -library
+ Begin reading netlist ( ../pdt2002.v )...
+ End parsing Verilog file ../pdt2002.v with 0 errors.
+ End reading netlist: #modules=35, top=logic_1, #lines=291, CPU_time=0.00 sec, Memory=0MB
+read_netlist ../b06_scan.v -format verilog -insensitive
+ Begin reading netlist ( ../b06_scan.v )...
+ End parsing Verilog file ../b06_scan.v with 0 errors.
+ End reading netlist: #modules=1, top=b06, #lines=81, CPU_time=0.00 sec, Memory=0MB
+run_build_model b06
+ ------------------------------------------------------------------------------
+ Begin build model for topcut = b06 ...
+ ------------------------------------------------------------------------------
+ There were 18 primitives and 0 faultable pins removed during model optimizations
+ End build model: #primitives=80, CPU_time=0.00 sec, Memory=0MB
+ ------------------------------------------------------------------------------
+ Begin learning analyses...
+ End learning analyses, total learning CPU time=0.01 sec.
+ ------------------------------------------------------------------------------
+set_drc ../b06_scan.spf
+set_delay -launch_cycle last_shift
+run_drc
+ ------------------------------------------------------------------------------
+ Begin scan design rules checking...
+ ------------------------------------------------------------------------------
+ Begin reading test protocol file ../b06_scan.spf...
+ End parsing STIL file ../b06_scan.spf with 0 errors.
+ Test protocol file reading completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin simulating test protocol procedures...
+ Test protocol simulation completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin scan chain operation checking...
+ Chain 1 successfully traced with 9 scan_cells.
+ Scan chain operation checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin clock rules checking...
+ Clock rules checking completed, CPU time=0.00 sec.
+ Performing clock grouping analysis for 2 clocks.
+ Clock grouping results: #pairs=0, #groups=0, #serial_pairs=0, #disturbed_pairs=0, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin tracing connection cones...
+ Tracing connection cones completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin nonscan rules checking...
+ Nonscan cell summary: #DFF=0  #DLAT=0  #RAM_outs=0  tla_usage_type=none
+ Nonscan rules checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin DRC dependent learning...
+ Fast-sequential depth results: control=0(0), observe=0(0), detect=0(0), CPU time=0.00 sec
+ DRC dependent learning completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin set operation for load unload constant latches...
+ Set operation for load unload constant latches completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ DRC Summary Report
+ ------------------------------------------------------------------------------
+ No violations occurred during DRC process.
+ Design rules checking was successful, total CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+set_faults -model transition
+set_faults -summary verbose
+set_faults -fault_coverage
+ Warning: Unused gate deletion affects fault coverage calculation. (M245)
+add_faults -all
+ 368 faults were added to fault list.
+run_atpg -auto_compression
+ 
+ ATPG performed for transition fault model using internal pattern source.
+ ----------------------------------------------------------
+ #patterns     #faults     #ATPG faults  test      process
+ stored     detect/active  red/au/abort  coverage  CPU time
+ ---------  -------------  ------------  --------  --------
+ Begin deterministic ATPG: #uncollapsed_faults=328, abort_limit=10...
+ 23            302      0        0/25/0    92.93%      0.00
+ 
+   Uncollapsed Transition Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT        342
+   detected_by_simulation         DS       (302)
+   detected_by_implication        DI        (40)
+ Possibly detected                PT          0
+ Undetectable                     UD          0
+ ATPG untestable                  AU         26
+   atpg_untestable-not_detected   AN        (26)
+ Not detected                     ND          0
+ -----------------------------------------------
+ total faults                               368
+ test coverage                            92.93%
+ fault coverage                           92.93%
+ -----------------------------------------------
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                          23
+     #basic_scan patterns                    23
+ -----------------------------------------------
+            CPU Usage Summary Report
+ -----------------------------------------------
+ Total CPU time                            0.00
+ -----------------------------------------------
+report_summaries
+   Uncollapsed Transition Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT        342
+   detected_by_simulation         DS       (302)
+   detected_by_implication        DI        (40)
+ Possibly detected                PT          0
+ Undetectable                     UD          0
+ ATPG untestable                  AU         26
+   atpg_untestable-not_detected   AN        (26)
+ Not detected                     ND          0
+ -----------------------------------------------
+ total faults                               368
+ test coverage                            92.93%
+ fault coverage                           92.93%
+ -----------------------------------------------
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                          23
+     #basic_scan patterns                    23
+ -----------------------------------------------
+report_patterns -all
+ Pattern 0 (basic_scan-chain_test)
+ Time 0: load 1 =          001100110
+ Time 1: force_all_pis =   000011
+ Time 2: measure_all_pos = 110000
+ Time 3: unload 1 =        001100110
+ Pattern 1 (basic_scan)
+ Time 0: force_all_pis =   000101
+ Time 1: load 1 =          011100000
+ Time 2: force_all_pis =   100000
+ Time 3: measure_all_pos = 000100
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        111101101
+ Pattern 2 (basic_scan)
+ Time 0: force_all_pis =   100001
+ Time 1: load 1 =          100100100
+ Time 2: force_all_pis =   000110
+ Time 3: measure_all_pos = 101000
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        010111011
+ Pattern 3 (basic_scan)
+ Time 0: force_all_pis =   000001
+ Time 1: load 1 =          001000010
+ Time 2: force_all_pis =   100110
+ Time 3: measure_all_pos = 010000
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        001000110
+ Pattern 4 (basic_scan)
+ Time 0: force_all_pis =   100101
+ Time 1: load 1 =          010001100
+ Time 2: force_all_pis =   000100
+ Time 3: measure_all_pos = 100110
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        010010010
+ Pattern 5 (basic_scan)
+ Time 0: force_all_pis =   100111
+ Time 1: load 1 =          100110011
+ Time 2: force_all_pis =   000110
+ Time 3: measure_all_pos = 011001
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        010010010
+ Pattern 6 (basic_scan)
+ Time 0: force_all_pis =   100001
+ Time 1: load 1 =          001001100
+ Time 2: force_all_pis =   000100
+ Time 3: measure_all_pos = 100010
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        111100100
+ Pattern 7 (basic_scan)
+ Time 0: force_all_pis =   100011
+ Time 1: load 1 =          111010011
+ Time 2: force_all_pis =   000010
+ Time 3: measure_all_pos = 011101
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        010011011
+ Pattern 8 (basic_scan)
+ Time 0: force_all_pis =   100001
+ Time 1: load 1 =          100011000
+ Time 2: force_all_pis =   000000
+ Time 3: measure_all_pos = 001010
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        011011101
+ Pattern 9 (basic_scan)
+ Time 0: force_all_pis =   000011
+ Time 1: load 1 =          111010001
+ Time 2: force_all_pis =   100000
+ Time 3: measure_all_pos = 001101
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        001001111
+ Pattern 10 (basic_scan)
+ Time 0: force_all_pis =   100101
+ Time 1: load 1 =          110110100
+ Time 2: force_all_pis =   100010
+ Time 3: measure_all_pos = 101100
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        010111011
+ Pattern 11 (basic_scan)
+ Time 0: force_all_pis =   000101
+ Time 1: load 1 =          010000110
+ Time 2: force_all_pis =   100010
+ Time 3: measure_all_pos = 110100
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        010011011
+ Pattern 12 (basic_scan)
+ Time 0: force_all_pis =   000101
+ Time 1: load 1 =          110011010
+ Time 2: force_all_pis =   100100
+ Time 3: measure_all_pos = 011110
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        000100110
+ Pattern 13 (basic_scan)
+ Time 0: force_all_pis =   100011
+ Time 1: load 1 =          101101001
+ Time 2: force_all_pis =   000000
+ Time 3: measure_all_pos = 001011
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        010011011
+ Pattern 14 (basic_scan)
+ Time 0: force_all_pis =   100111
+ Time 1: load 1 =          110010001
+ Time 2: force_all_pis =   000000
+ Time 3: measure_all_pos = 001101
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        011011101
+ Pattern 15 (basic_scan)
+ Time 0: force_all_pis =   000101
+ Time 1: load 1 =          011000000
+ Time 2: force_all_pis =   000010
+ Time 3: measure_all_pos = 000100
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        111101101
+ Pattern 16 (basic_scan)
+ Time 0: force_all_pis =   000001
+ Time 1: load 1 =          010100100
+ Time 2: force_all_pis =   100110
+ Time 3: measure_all_pos = 100100
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        000100110
+ Pattern 17 (basic_scan)
+ Time 0: force_all_pis =   000101
+ Time 1: load 1 =          101110010
+ Time 2: force_all_pis =   100010
+ Time 3: measure_all_pos = 011000
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        000000000
+ Pattern 18 (basic_scan)
+ Time 0: force_all_pis =   000001
+ Time 1: load 1 =          100111100
+ Time 2: force_all_pis =   100100
+ Time 3: measure_all_pos = 101010
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        010110010
+ Pattern 19 (basic_scan)
+ Time 0: force_all_pis =   100001
+ Time 1: load 1 =          101111100
+ Time 2: force_all_pis =   000010
+ Time 3: measure_all_pos = 101010
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        000000000
+ Pattern 20 (basic_scan)
+ Time 0: force_all_pis =   000101
+ Time 1: load 1 =          011001110
+ Time 2: force_all_pis =   100010
+ Time 3: measure_all_pos = 110110
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        001001111
+ Pattern 21 (basic_scan)
+ Time 0: force_all_pis =   100011
+ Time 1: load 1 =          000011011
+ Time 2: force_all_pis =   100010
+ Time 3: measure_all_pos = 010011
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        000101111
+ Pattern 22 (basic_scan)
+ Time 0: force_all_pis =   000111
+ Time 1: load 1 =          001010101
+ Time 2: force_all_pis =   000110
+ Time 3: measure_all_pos = 100001
+ Time 4: pulse clocks  clock (1)
+ Time 5: unload 1 =        010010010
+write_faults b06_los_faults.txt -all -uncollapsed -replace
+ Write faults completed: 368 faults were written into file "b06_los_faults.txt".
+write_patterns b06_los.stil -format stil -replace
+ Patterns written reference 95 V statements, generating 287 test cycles
+ End writing file 'b06_los.stil' with 23 patterns, File_size = 12982, CPU_time = 0.0 sec.
+quit
