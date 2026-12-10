@@ -1,0 +1,328 @@
+STIL 1.0 { Design 2005; }
+Header {
+   Title "  TetraMAX(R)  V-2023.12-SP1-i20240116_181150 STIL output";
+   Date "Thu Dec 10 12:22:34 2026";
+   History {
+      Ann {*   Uncollapsed Transition Fault Summary Report *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* fault class                     code   #faults *}
+      Ann {* ------------------------------  ----  --------- *}
+      Ann {* Detected                         DT        243 *}
+      Ann {*   detected_by_simulation         DS       (203) *}
+      Ann {*   detected_by_implication        DI        (40) *}
+      Ann {* Possibly detected                PT          0 *}
+      Ann {* Undetectable                     UD          0 *}
+      Ann {* ATPG untestable                  AU        125 *}
+      Ann {*   atpg_untestable-not_detected   AN       (125) *}
+      Ann {* Not detected                     ND          0 *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* total faults                               368 *}
+      Ann {* test coverage                            66.03% *}
+      Ann {* fault coverage                           66.03% *}
+      Ann {* ----------------------------------------------- *}
+      Ann {*  *}
+      Ann {*            Pattern Summary Report *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* #internal patterns                          12 *}
+      Ann {*     #basic_scan patterns                     1 *}
+      Ann {*     #fast_sequential patterns               11 *}
+      Ann {* ----------------------------------------------- *}
+      Ann {*  *}
+      Ann {* rule  severity  #fails  description *}
+      Ann {* ----  --------  ------  --------------------------------- *}
+      Ann {* V14   warning        1  missing state *}
+      Ann {*  *}
+      Ann {* clock_name        off  usage *}
+      Ann {* ----------------  ---  -------------------------- *}
+      Ann {* clock              0   master shift  *}
+      Ann {* reset              0   master reset  *}
+      Ann {*  *}
+      Ann {* port_name         constraint_value *}
+      Ann {* ----------------  --------------- *}
+      Ann {* test_se             0 *}
+      Ann {*  *}
+      Ann {* There are no equivalent pins *}
+      Ann {* There are no net connections *}
+      Ann {* top_module_name = b06 *}
+      Ann {* Unified STIL Flow *}
+      Ann {* serial_flag = 0 *}
+      Ann {* PSDF = NO_PSD_FILE *}
+      Ann {* PSDS = 0 *}
+      Ann {* PSDA = #12#1#0/0 *}
+      Ann {* internal_clock = clock *}
+   }
+}
+Signals {
+   "eql" In; "clock" In; "reset" In; "cont_eql" In; "test_si" In { ScanIn; } "test_se" In;
+   "cc_mux[2]" Out; "cc_mux[1]" Out; "uscite[2]" Out { ScanOut; } "uscite[1]" Out;
+   "enable_count" Out; "ackout" Out;
+}
+SignalGroups {
+   "_pi" = '"clock" + "cont_eql" + "eql" + "reset" + "test_si" + "test_se"'; // #signals=6
+   "all_inputs" = '"clock" + "cont_eql" + "eql" + "reset" + "test_si" + "test_se"';
+   // #signals=6
+   "all_outputs" = '"ackout" + "cc_mux[1]" + "cc_mux[2]" + "enable_count" + "uscite[1]"
+   + "uscite[2]"'; // #signals=6
+   "all_ports" = '"all_inputs" + "all_outputs"'; // #signals=12
+   "_in" = '"eql" + "clock" + "reset" + "cont_eql" + "test_si" + "test_se"'; // #signals=6
+   "_clk" = '"clock" + "reset"'; // #signals=2
+   "_so" = '"uscite[2]"' { ScanOut; } // #signals=1
+   "_po" = '"ackout" + "cc_mux[1]" + "cc_mux[2]" + "enable_count" + "uscite[1]" + "uscite[2]"';
+   // #signals=6
+   "_out" = '"cc_mux[2]" + "cc_mux[1]" + "uscite[2]" + "uscite[1]" + "enable_count"
+   + "ackout"'; // #signals=6
+   "_si" = '"test_si"' { ScanIn; } // #signals=1
+}
+Timing {
+   WaveformTable "_allclock_launch_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "clock" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "reset" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_allclock_launch_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "clock" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "reset" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_default_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "clock" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "reset" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_multiclock_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "clock" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "reset" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_allclock_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "clock" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "reset" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+}
+ScanStructures {
+   ScanChain "1" {
+      ScanLength 9;
+      ScanIn "test_si";
+      ScanOut "uscite[2]";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b06.ackout_reg" ; "b06.\cc_mux_reg[1] " ; "b06.\cc_mux_reg[2] "
+      ; "b06.enable_count_reg" ; "b06.\state_reg[0] " ; "b06.\state_reg[1] " ; "b06.\state_reg[2] "
+      ; "b06.\uscite_reg[1] " ; "b06.\uscite_reg[2] " ; }
+      ScanMasterClock "clock" ;
+   }
+}
+PatternBurst "_burst_" {
+   PatList { "_pattern_" {
+   }
+}}
+PatternExec {
+   PatternBurst "_burst_";
+}
+Procedures {
+   "multiclock_capture" {
+      W "_multiclock_capture_WFT_";
+      C { "all_inputs"=0NN0NN; "all_outputs"=XXXXXX; }
+      F { "test_se"=0; }
+      V { "_pi"=######; "_po"=######; }
+   }
+   "allclock_capture" {
+      W "_allclock_capture_WFT_";
+      C { "all_inputs"=0NN0NN; "all_outputs"=XXXXXX; }
+      F { "test_se"=0; }
+      V { "_pi"=######; "_po"=######; }
+   }
+   "allclock_launch" {
+      W "_allclock_launch_WFT_";
+      C { "all_inputs"=0NN0NN; "all_outputs"=XXXXXX; }
+      F { "test_se"=0; }
+      V { "_pi"=######; "_po"=######; }
+   }
+   "allclock_launch_capture" {
+      W "_allclock_launch_capture_WFT_";
+      C { "all_inputs"=0NN0NN; "all_outputs"=XXXXXX; }
+      F { "test_se"=0; }
+      V { "_pi"=######; "_po"=######; }
+   }
+   "load_unload" {
+      W "_default_WFT_";
+      C { "all_inputs"=0NN0NN; "all_outputs"=XXXXXX; }
+      "Internal_scan_pre_shift": V { "test_se"=1; }
+      Shift {          W "_default_WFT_";
+         V { "_clk"=P0; "_si"=#; "_so"=#; }
+      }
+   }
+}
+MacroDefs {
+   "test_setup" {
+      W "_default_WFT_";
+      C { "all_inputs"=NNNNNN; "all_outputs"=XXXXXX; }
+      V { "clock"=0; "reset"=0; }
+      V { "test_se"=0; }
+   }
+}
+Pattern "_pattern_" {
+   W "_multiclock_capture_WFT_";
+   "precondition all Signals": C { "_pi"=000000; "_po"=XXXXXX; }
+   Macro "test_setup";
+   Ann {* chain_test *}
+   "pattern 0": Call "load_unload" { 
+      "test_si"=001100110; }
+   Call "multiclock_capture" { 
+      "_pi"=000010; "_po"=LHHLLL; }
+   Ann {* fast_sequential *}
+   "pattern 1": Call "load_unload" { 
+      "uscite[2]"=LLHHLLHHL; "test_si"=101110100; }
+   Call "multiclock_capture" { 
+      "_pi"=001000; }
+   Call "allclock_launch" { 
+      "_pi"=P01000; }
+   Call "allclock_capture" { 
+      "_pi"=P01000; "_po"=LLLLLL; }
+   Ann {* fast_sequential *}
+   "pattern 2": Call "load_unload" { 
+      "uscite[2]"=LHLLHHLHH; "test_si"=010100010; }
+   Call "multiclock_capture" { 
+      "_pi"=010010; }
+   Call "allclock_launch" { 
+      "_pi"=P10010; }
+   Call "allclock_capture" { 
+      "_pi"=P10010; "_po"=HHLHHL; }
+   Ann {* fast_sequential *}
+   "pattern 3": Call "load_unload" { 
+      "uscite[2]"=LHLLHLLHL; "test_si"=000001100; }
+   Call "multiclock_capture" { 
+      "_pi"=011010; }
+   Call "allclock_launch" { 
+      "_pi"=P11010; }
+   Call "allclock_capture" { 
+      "_pi"=P11010; "_po"=LHLLHL; }
+   Ann {* fast_sequential *}
+   "pattern 4": Call "load_unload" { 
+      "uscite[2]"=LLLHLLHHL; "test_si"=111100011; }
+   Call "multiclock_capture" { 
+      "_pi"=010000; }
+   Call "allclock_launch" { 
+      "_pi"=P10000; }
+   Call "allclock_capture" { 
+      "_pi"=P10000; "_po"=LHLLHL; }
+   Ann {* fast_sequential *}
+   "pattern 5": Call "load_unload" { 
+      "uscite[2]"=LHHLHLHLL; "test_si"=100010011; }
+   Call "multiclock_capture" { 
+      "_pi"=010000; }
+   Call "allclock_launch" { 
+      "_pi"=P10000; }
+   Call "allclock_capture" { 
+      "_pi"=P10000; "_po"=LLHLHL; }
+   Ann {* fast_sequential *}
+   "pattern 6": Call "load_unload" { 
+      "uscite[2]"=LHLLHLLHL; "test_si"=100010001; }
+   Call "multiclock_capture" { 
+      "_pi"=001000; }
+   Call "allclock_launch" { 
+      "_pi"=P01000; }
+   Call "allclock_capture" { 
+      "_pi"=P01000; "_po"=HHHHLL; }
+   Ann {* fast_sequential *}
+   "pattern 7": Call "load_unload" { 
+      "uscite[2]"=LLLHLHHHH; "test_si"=110110000; }
+   Call "multiclock_capture" { 
+      "_pi"=000000; }
+   Call "allclock_launch" { 
+      "_pi"=P00000; }
+   Call "allclock_capture" { 
+      "_pi"=P00000; "_po"=HHLHHL; }
+   Ann {* fast_sequential *}
+   "pattern 8": Call "load_unload" { 
+      "uscite[2]"=LHHLHHHLH; "test_si"=111010100; }
+   Call "multiclock_capture" { 
+      "_pi"=001000; }
+   Call "allclock_launch" { 
+      "_pi"=P01000; }
+   Call "allclock_capture" { 
+      "_pi"=P01000; "_po"=HHHHLL; }
+   Ann {* fast_sequential *}
+   "pattern 9": Call "load_unload" { 
+      "uscite[2]"=LLHLLHHHH; "test_si"=101011010; }
+   Call "multiclock_capture" { 
+      "_pi"=000010; }
+   Call "allclock_launch" { 
+      "_pi"=P00010; }
+   Call "allclock_capture" { 
+      "_pi"=P00010; "_po"=HHLHHL; }
+   Ann {* fast_sequential *}
+   "pattern 10": Call "load_unload" { 
+      "uscite[2]"=LHHLHHHLH; "test_si"=001110100; }
+   Call "multiclock_capture" { 
+      "_pi"=010010; }
+   Call "allclock_launch" { 
+      "_pi"=P10010; }
+   Call "allclock_capture" { 
+      "_pi"=P10010; "_po"=LLLLLL; }
+   Ann {* fast_sequential *}
+   "pattern 11": Call "load_unload" { 
+      "uscite[2]"=LHLLHLLHL; "test_si"=111000010; }
+   Call "multiclock_capture" { 
+      "_pi"=010010; }
+   Call "allclock_launch" { 
+      "_pi"=P10010; }
+   Call "allclock_capture" { 
+      "_pi"=P10010; "_po"=LLHLHH; }
+   Ann {* fast_sequential *}
+   "end 11 unload": Call "load_unload" { 
+      "uscite[2]"=LHLLHLLHL; }
+}
+
+// Patterns reference 62 V statements, generating 166 test cycles

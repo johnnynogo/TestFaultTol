@@ -100,23 +100,93 @@
     PREDICTION: lower, i think there will be some problems based on the stuff we did in A2. The patterns will be basic-scan, from user manual. No clue about amount of stuck-at patterns
 
     RESULTS : 
-        LOS 368 342 0 0 26 0(0/0) 23(23/0) 92.93% 92.93% 287
+        label  #faults  DT  PT  UD  AU  ND     (NC/NO)  #patterns (basic/fast)  test_cov  fault_cov  test_cycles
+        LOS    368      342 0   0   26  0      (0/0)    23        (23/0)        92.93%    92.93%     287
         # 40 faults DI=40
         str AN U30/I2
     
     In A.1 predicted 432 transition faults, TestMax gives 368. Diff shows 32 sites with stuck-at faults but no transition faults: the clock port and all 9 CK pins; the reset port, U3/I1, U3/O and all 9 RESET pins; and the test_se port and all 9 SE pins. These are the clock, reset and scan-enable networks. 32 * 2 = 64 faults, and 432 - 64 = 368. TestMAX doesn't place transition faults on these networks, because they carry no data that has to arrive within one clock period.
 
-
+    A.3 CHECKPOINT: No errors in log; It does say transition in 'atpg_b06_los.log'; I know which sites have no transition fault, DI (Detected by Implication - faults counted as detected without simulating any patterns for them), there were 82 in lab3, 40 now in lab4, there are fewer now because many of the ones in lab 3 were on CK, RESET and SE pins, where as in lab4 those sites have no transition faults; See in log and summary that all patterns were basic-scan; A.2 predictions matches the tool (YES means a valid LOS pair (V1, V2) exists, so the tool should detect the fault and it shouldn't appear in the grep. NO means no LOS pair can exist, so the fault stays undetected and does appear in the grep, as AN.);
     
+    1. No transition faults on the clock, reset and scan-enable networks (clock/CK, reset/U3/RESET, test_se/SE). They are control nets, not data paths: a transition test measures whether data arrives within one clock period, which doesn't apply to the clock itself, to a reset held inactive, or to the scan enable. Their stuck-at faults are covered by the stuck-at test.
 
+    b06 is full scan and every stuck-at fault is detected. Why are some transition faults not detected? Give the reason you met in A.2 for str U30/I2.
+    2.  A transition test needs two vectors, and in LOS V2 is V1 shifted along the chain, so some (V1, V2) pairs can't be loaded. For str U30/I2: V1 needs state[1] = 1, but propagating through U30 needs state[2] = 0 in V2, and in LOS state[2] in V2 = state[1] in V1 = 1. Conflict.
 
+    In the output of report_patterns, look at pattern 1. Compare its steps with a stuck-at pattern of Lab 3: which step is new, and which values of V1 does it set? Where is the launch (Figure 1a)?
+    Pattern 1 Lab 4 (basic_scan)                    Pattern 1 Lab 3 (basic_scan)
+        Time 0: force_all_pis =   000101                Time 0: load 1 =          011100000
+        Time 1: load 1 =          011100000             Time 1: force_all_pis =   100110
+        Time 2: force_all_pis =   100000                Time 2: measure_all_pos = 000100
+        Time 3: measure_all_pos = 000100                Time 3: pulse clocks  clock (1)
+        Time 4: pulse clocks  clock (1)                 Time 4: unload 1 =        111100100
+        Time 5: unload 1 =        111101101
+
+    3. There is an extra force_all_pis, the new one comes before 'load 1'. At Time 0 it sets cont_eql and test_se to 1, while the rest (eql, clock, reset, test_si) are low. At time 2, eql is set to high. The 9th (last) shift is the launch (hidden inside load 1).
+
+    4. In LOS test_se must fall within one functional clock period, but it drives every scan cell through a large buffer tree. The designer must therefore treat scan enable as an at-speed, timing-critical signal (like a clock): balanced or pipelined distribution and timing closure at the operating frequency, at a cost in area, power and effort. LOC avoids this, since there test_se can switch slowly.
 
 
 
 ## Part B - Launch on Capture, and the Launch Modes Compared (b06)
 ### B.1
+    PREDICTION
+    I suspect fast-sequential patterns now - "LOC needs fast-sequential engine". Looking at 1b, after the last shift there are 2 clock cycles before the unload, one launches the transition, and one captures it. Lower test coverage than LOS (as it was preferred over LOS but has less coverage). No predictions made.
+
+    RESULTS
+    atpg_b06_los                           368     342     0     0     26      0 (0/0)     23 (23/0)   92.93%   92.93%     287
+    atpg_b06_loc                           368     243     0     0    125      0 (0/0)     12 (1/11)   66.03%   66.03%     166
+    atpg_b06_loc_pi                        368     337     0     0     31      0 (0/0)     25 (1/24)   91.58%   91.58%     311
+
+    b06_loc_faults.txt
+    str  AN  eql
+    stf  AN  eql
+    str  AN  U33/O
+
+    b06_loc_faults_pi.txt 
+    str  AN  U33/O
+
+    CHECKPOINT
+    No errors; Yes; Yes; Made no prediction, so no columns agreed with grep.
+
+    QUESTIONS
+    1. V2 must be in 111. Since we got not detected, it means it searched every V1 != 111 and did not get V2 = 111 - no state goes to 111 in one clock. Since we cannot reach it, it is not a functional state. A fault detectable only through 111 (LOS) never affects normal operation, so failing a chip for it is overtesting.
+    2. M977: Warning: Nopi_changes option selected when scan enable can not be identified. I cannot find ScanEnable in b06_scan.spf. Protocol file does not say which isngla is scan enable, so test_se appears as normal input - TestMax does not know which pin it must keep inactive between launch and capture. 
+
 ### B.2
+    QUESTIONS
+    1. LOS: Current fault classification = AN (atpg_untestable-not_detected).
+       LOC: Current fault classification = DS (detected_by_simulation).
+
+    2. Fault site control to 1 was successful (data placed in parallel pattern 0). Fault is blocked at 37(NAND). Value 1 can't be justified at gate 66(DFF) at frame 0. Yes, i did predict state2 as the conflict in A.2, which corresponds to what the TestMax provided.
+
+    3. V1 must load either '010', '011', '110' or '111'. and next state must be '000'.
+
+    CHEKCPOINT: yes, yes, yes.
+
 ### B.3
+    PREDICTION: higher test coverage, no constraint on test_se gives higher test coverage?
+
+    RESULTS: Table written to run/sweep_delay/table.txt
+
+    QUESTIONS
+    1. 02_los, 04_loc_pi, 03_loc_nopi=05_loc_nopi_free: LOS > LOC PIs changing > LOC PIs held. LOS detects more faults. There are 2 Data Inputs and they feed at least 13 gates. -nopi_changes hinders eql to change between launch and capture - transition faults from eql and all the gates it is attached to gets lost. 
+
+    2. 125-31=94 becomes detected. Many of the nopi_faults are caused by eql and cont_eql ant the gates they affect. Tester cannot change inputs at speed between launch and capture, a slow input change can make the transition test invalid. The extra coverage from -pi_changes may not hold on a real test engineer, -nopi_changes gives lower coverage, but one can trust it. With -pi_changes, every PI can change between launch and capture, this includes reset. Reset is asynchronous reset, so if it is toggled during at-speed cycles, it could clear FFs, thus corrupting the test. Warning says that reset is not constrained. 
+
+    3. Row 05 and 03 have same coverage because the difference is that no constraint on test_se for row 05. But that "constraint" is already "implemented" inside -nopi_changes as test_se is a PI and already is constrained. -nopi_changes holds test_se, in LOC the launch only works when test_se=0, so ATPG chooses 0 anyway. -nopi_changes holds all PIs It would not be useless with -pi_changes. If it is not constraines with -pi_changes, then test_se could switch to 1 between launch and capture, so the capture could become a shift - not a real LOC test. 
+
+    Test time. In Lab 3 you found that the tool counts, for N patterns on a chain of L cells, (N + 1) · (L + 1) shift-phase cycles (one extra vector with test_se = 1 before each shift phase), 2 cycles of test_setup and the cycles between load and unload: 1 for the chain test (pattern 0) and k for each of the other N − 1 patterns. Compute k for rows 01, 02, 03 and 04 from the test cycles of the table. Then explain each k by reading one pattern of run/sweep_delay/<row>.stil (grep -n -A8 '"pattern 2"'): count the Call of the procedures between two load_unload, and say what each one does (which one forces the inputs, launches, captures).
+    4. row 01: N=17, L=9 -> k=1
+       row 02: N=23, L=9 -> k=4.18
+       row 03: N=12, L=9 -> k=16.36
+       row 04: N=25, L=9 -> k=3.17
+       row 05: N=13, L=9 -> k=14.33
+
+    Which faults are detected by no transition setting (rows 02, 03, 04)? (comm -12 <(./list_faults.sh run/sweep_delay/02_los_faults.txt | sort) <(./list_faults.sh run/sweep_delay/03_loc_nopi_faults.txt | sort) | comm -12 - <(./list_faults.sh run/sweep_delay/04_loc_pi_faults.txt | sort).)
+    5. 
+
 
 
 ## Part C - Scan Compression on b12
@@ -124,6 +194,7 @@
 ### C.2
 ### C.3
 ### C.4
+
 
 
 ## Part D - How Much Compression?
