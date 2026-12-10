@@ -1,0 +1,703 @@
+STIL 1.0 {
+    Design 2005;
+}
+Header {
+    Title "Minimal STIL for design `b12'";
+    Date "Thu Dec 10 18:50:35 2026";
+    Source "DFT Compiler V-2023.12-SP1";
+}
+Signals {
+    "clock" In;
+    "k[0]" In;
+    "k[1]" In;
+    "k[2]" In;
+    "k[3]" In;
+    "reset" In;
+    "start" In;
+    "nl[0]" Out;
+    "nl[1]" Out;
+    "nl[2]" Out;
+    "nl[3]" Out;
+    "nloss" Out;
+    "speaker" Out;
+    "test_si1" In;
+    "test_so1" Out;
+    "test_se" In;
+    "test_mode" In;
+}
+SignalGroups {
+    "_si" = '"test_si1"' {
+        ScanIn;
+    }
+    "_so" = '"test_so1"' {
+        ScanOut;
+    }
+    "_clk" = '"clock" + "reset"';
+    "all_inputs" = '"clock" + "k[0]" + "k[1]" + "k[2]" + "k[3]" + "reset" + 
+    "start" + "test_si1" + "test_se" + "test_mode"';
+    "all_outputs" = '"nl[0]" + "nl[1]" + "nl[2]" + "nl[3]" + "nloss" + "speaker" 
+    + "test_so1"';
+    "all_ports" = '"all_inputs" + "all_outputs"';
+    "_pi" = '"clock" + "k[0]" + "k[1]" + "k[2]" + "k[3]" + "reset" + "start" + 
+    "test_si1" + "test_se" + "test_mode"';
+    "_po" = '"nl[0]" + "nl[1]" + "nl[2]" + "nl[3]" + "nloss" + "speaker" + 
+    "test_so1"';
+}
+ScanStructures {
+    ScanChain "1" {
+        ScanLength 5;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "2" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "3" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "4" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "5" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "6" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "7" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "8" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "9" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "10" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "11" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "12" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "13" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "14" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "15" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "16" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "17" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "18" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "19" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "20" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "21" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "22" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "23" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "24" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "25" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "26" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "27" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "28" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "29" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "30" {
+        ScanLength 4;
+        ScanEnable "test_se";
+        ScanMasterClock "clock";
+    }
+    ScanChain "sccompin0" {
+        ScanIn "test_si1";
+    }
+    ScanChain "sccompout0" {
+        ScanOut "test_so1";
+    }
+    ScanChainGroups {
+        core_group {
+            "1";
+            "2";
+            "3";
+            "4";
+            "5";
+            "6";
+            "7";
+            "8";
+            "9";
+            "10";
+            "11";
+            "12";
+            "13";
+            "14";
+            "15";
+            "16";
+            "17";
+            "18";
+            "19";
+            "20";
+            "21";
+            "22";
+            "23";
+            "24";
+            "25";
+            "26";
+            "27";
+            "28";
+            "29";
+            "30";
+        }
+        load_group {
+            "sccompin0";
+        }
+        unload_group {
+            "sccompout0";
+        }
+    }
+}
+Timing {
+    WaveformTable "_default_WFT_" {
+        Period '100ns';
+        Waveforms {
+            "all_inputs" {
+                0 {
+                    '0ns' D;
+                }
+            }
+            "all_inputs" {
+                1 {
+                    '0ns' U;
+                }
+            }
+            "all_inputs" {
+                Z {
+                    '0ns' Z;
+                }
+            }
+            "all_inputs" {
+                N {
+                    '0ns' N;
+                }
+            }
+            "all_outputs" {
+                X {
+                    '0ns' X;
+                    '40ns' X;
+                }
+            }
+            "all_outputs" {
+                H {
+                    '0ns' X;
+                    '40ns' H;
+                }
+            }
+            "all_outputs" {
+                T {
+                    '0ns' X;
+                    '40ns' T;
+                }
+            }
+            "all_outputs" {
+                L {
+                    '0ns' X;
+                    '40ns' L;
+                }
+            }
+            "clock" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "reset" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+        }
+    }
+    WaveformTable "_multiclock_capture_WFT_" {
+        Period '100ns';
+        Waveforms {
+            "all_inputs" {
+                0 {
+                    '0ns' D;
+                }
+            }
+            "all_inputs" {
+                1 {
+                    '0ns' U;
+                }
+            }
+            "all_inputs" {
+                Z {
+                    '0ns' Z;
+                }
+            }
+            "all_inputs" {
+                N {
+                    '0ns' N;
+                }
+            }
+            "all_outputs" {
+                X {
+                    '0ns' X;
+                    '40ns' X;
+                }
+            }
+            "all_outputs" {
+                H {
+                    '0ns' X;
+                    '40ns' H;
+                }
+            }
+            "all_outputs" {
+                T {
+                    '0ns' X;
+                    '40ns' T;
+                }
+            }
+            "all_outputs" {
+                L {
+                    '0ns' X;
+                    '40ns' L;
+                }
+            }
+            "clock" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "reset" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+        }
+    }
+    WaveformTable "_allclock_capture_WFT_" {
+        Period '100ns';
+        Waveforms {
+            "all_inputs" {
+                0 {
+                    '0ns' D;
+                }
+            }
+            "all_inputs" {
+                1 {
+                    '0ns' U;
+                }
+            }
+            "all_inputs" {
+                Z {
+                    '0ns' Z;
+                }
+            }
+            "all_inputs" {
+                N {
+                    '0ns' N;
+                }
+            }
+            "all_outputs" {
+                X {
+                    '0ns' X;
+                    '40ns' X;
+                }
+            }
+            "all_outputs" {
+                H {
+                    '0ns' X;
+                    '40ns' H;
+                }
+            }
+            "all_outputs" {
+                T {
+                    '0ns' X;
+                    '40ns' T;
+                }
+            }
+            "all_outputs" {
+                L {
+                    '0ns' X;
+                    '40ns' L;
+                }
+            }
+            "clock" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "reset" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+        }
+    }
+    WaveformTable "_allclock_launch_WFT_" {
+        Period '100ns';
+        Waveforms {
+            "all_inputs" {
+                0 {
+                    '0ns' D;
+                }
+            }
+            "all_inputs" {
+                1 {
+                    '0ns' U;
+                }
+            }
+            "all_inputs" {
+                Z {
+                    '0ns' Z;
+                }
+            }
+            "all_inputs" {
+                N {
+                    '0ns' N;
+                }
+            }
+            "all_outputs" {
+                X {
+                    '0ns' X;
+                    '40ns' X;
+                }
+            }
+            "all_outputs" {
+                H {
+                    '0ns' X;
+                    '40ns' H;
+                }
+            }
+            "all_outputs" {
+                T {
+                    '0ns' X;
+                    '40ns' T;
+                }
+            }
+            "all_outputs" {
+                L {
+                    '0ns' X;
+                    '40ns' L;
+                }
+            }
+            "clock" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "reset" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+        }
+    }
+    WaveformTable "_allclock_launch_capture_WFT_" {
+        Period '100ns';
+        Waveforms {
+            "all_inputs" {
+                0 {
+                    '0ns' D;
+                }
+            }
+            "all_inputs" {
+                1 {
+                    '0ns' U;
+                }
+            }
+            "all_inputs" {
+                Z {
+                    '0ns' Z;
+                }
+            }
+            "all_inputs" {
+                N {
+                    '0ns' N;
+                }
+            }
+            "all_outputs" {
+                X {
+                    '0ns' X;
+                    '40ns' X;
+                }
+            }
+            "all_outputs" {
+                H {
+                    '0ns' X;
+                    '40ns' H;
+                }
+            }
+            "all_outputs" {
+                T {
+                    '0ns' X;
+                    '40ns' T;
+                }
+            }
+            "all_outputs" {
+                L {
+                    '0ns' X;
+                    '40ns' L;
+                }
+            }
+            "clock" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+            "reset" {
+                P {
+                    '0ns' D;
+                    '45ns' U;
+                    '55ns' D;
+                }
+            }
+        }
+    }
+}
+UserKeywords CompressorStructures;
+CompressorStructures {
+    Compressor "b12_U_decompressor_ScanCompression_mode" {
+        LoadGroup load_group;
+        CoreGroup core_group;
+        Modes 1;
+        Mode 0 {
+            Connection 0 "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" 
+            "14" "15" "16" "17" "18" "19" "20" "21" "22" "23" "24" "25" "26" 
+            "27" "28" "29" "30";
+        }
+    }
+    Compressor "b12_U_compressor_ScanCompression_mode" {
+        UnloadGroup unload_group;
+        CoreGroup core_group;
+        Modes 1;
+        Mode 0 {
+            Connection "1" 0;
+            Connection "2" 0;
+            Connection "3" 0;
+            Connection "4" 0;
+            Connection "5" 0;
+            Connection "6" 0;
+            Connection "7" 0;
+            Connection "8" 0;
+            Connection "9" 0;
+            Connection "10" 0;
+            Connection "11" 0;
+            Connection "12" 0;
+            Connection "13" 0;
+            Connection "14" 0;
+            Connection "15" 0;
+            Connection "16" 0;
+            Connection "17" 0;
+            Connection "18" 0;
+            Connection "19" 0;
+            Connection "20" 0;
+            Connection "21" 0;
+            Connection "22" 0;
+            Connection "23" 0;
+            Connection "24" 0;
+            Connection "25" 0;
+            Connection "26" 0;
+            Connection "27" 0;
+            Connection "28" 0;
+            Connection "29" 0;
+            Connection "30" 0;
+        }
+    }
+}
+Procedures {
+    "multiclock_capture" {
+        W "_multiclock_capture_WFT_";
+        C {
+            "all_inputs" = 0NNNN0NNN1;
+            "all_outputs" = \r7 X;
+        }
+        F {
+            "test_mode" = 1;
+        }
+        V {
+            "_pi" = \r10 #;
+            "_po" = \r7 #;
+        }
+    }
+    "allclock_capture" {
+        W "_allclock_capture_WFT_";
+        C {
+            "all_inputs" = 0NNNN0NNN1;
+            "all_outputs" = \r7 X;
+        }
+        F {
+            "test_mode" = 1;
+        }
+        V {
+            "_pi" = \r10 #;
+            "_po" = \r7 #;
+        }
+    }
+    "allclock_launch" {
+        W "_allclock_launch_WFT_";
+        C {
+            "all_inputs" = 0NNNN0NNN1;
+            "all_outputs" = \r7 X;
+        }
+        F {
+            "test_mode" = 1;
+        }
+        V {
+            "_pi" = \r10 #;
+            "_po" = \r7 #;
+        }
+    }
+    "allclock_launch_capture" {
+        W "_allclock_launch_capture_WFT_";
+        C {
+            "all_inputs" = 0NNNN0NNN1;
+            "all_outputs" = \r7 X;
+        }
+        F {
+            "test_mode" = 1;
+        }
+        V {
+            "_pi" = \r10 #;
+            "_po" = \r7 #;
+        }
+    }
+    "load_unload" {
+        W "_default_WFT_";
+        ActiveScanChains core_group;
+        C {
+            "all_inputs" = 0NNNN0NNN1;
+            "all_outputs" = \r7 X;
+        }
+        "ScanCompression_mode_pre_shift" : V {
+            "test_se" = 1;
+        }
+        Shift {
+            V {
+                "_clk" = P0;
+                "_si" = #;
+                "_so" = #;
+            }
+        }
+    }
+}
+MacroDefs {
+    "test_setup" {
+        W "_default_WFT_";
+        C {
+            "all_inputs" = \r10 N;
+            "all_outputs" = \r7 X;
+        }
+        V {
+            "clock" = 0;
+            "reset" = 0;
+            "test_mode" = 1;
+        }
+        V {
+        }
+    }
+}
+

@@ -1,0 +1,776 @@
+STIL 1.0 { Design 2005; }
+Header {
+   Title "  TetraMAX(R)  V-2023.12-SP1-i20240116_181150 STIL output";
+   Date "Thu Dec 10 18:50:40 2026";
+   Source "Minimal STIL for design `b12'";
+   History {
+      Ann {*  Incoming_Date "Thu Dec 10 18:50:35 2026"  *}
+      Ann {*  Incoming_Src "DFT Compiler V-2023.12-SP1"  *}
+      Ann {*     Uncollapsed Stuck Fault Summary Report *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* fault class                     code   #faults *}
+      Ann {* ------------------------------  ----  --------- *}
+      Ann {* Detected                         DT       5909 *}
+      Ann {*   detected_by_simulation         DS      (3953) *}
+      Ann {*   detected_by_implication        DI      (1956) *}
+      Ann {* Possibly detected                PT          0 *}
+      Ann {* Undetectable                     UD          2 *}
+      Ann {*   undetectable-redundant         UR         (2) *}
+      Ann {* ATPG untestable                  AU       1937 *}
+      Ann {*   atpg_untestable-not_detected   AN      (1937) *}
+      Ann {* Not detected                     ND         10 *}
+      Ann {*   not-observed                   NO        (10) *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* total faults                              7858 *}
+      Ann {* test coverage                            75.22% *}
+      Ann {* fault coverage                           75.20% *}
+      Ann {* ----------------------------------------------- *}
+      Ann {*  *}
+      Ann {*            Pattern Summary Report *}
+      Ann {* ----------------------------------------------- *}
+      Ann {* #internal patterns                          41 *}
+      Ann {*     #basic_scan patterns                    41 *}
+      Ann {* ----------------------------------------------- *}
+      Ann {*  *}
+      Ann {* rule  severity  #fails  description *}
+      Ann {* ----  --------  ------  --------------------------------- *}
+      Ann {* R9    warning      435  two chains always have the same load value *}
+      Ann {* R10   warning      435  two chains always have the same unload signature *}
+      Ann {* R11   warning      870  X on chain affects observability of other chains *}
+      Ann {*  *}
+      Ann {* clock_name        off  usage *}
+      Ann {* ----------------  ---  -------------------------- *}
+      Ann {* clock              0   master shift  *}
+      Ann {* reset              0   master reset  *}
+      Ann {*  *}
+      Ann {* port_name         constraint_value *}
+      Ann {* ----------------  --------------- *}
+      Ann {* test_mode           1 *}
+      Ann {*  *}
+      Ann {* There are no equivalent pins *}
+      Ann {* There are no net connections *}
+      Ann {* top_module_name = b12 *}
+      Ann {* Unified STIL Flow *}
+      Ann {* serial_flag = 0 *}
+      Ann {* PSDF = NO_PSD_FILE *}
+      Ann {* PSDS = 0 *}
+      Ann {* PSDA = #41#30#0/0 *}
+      Ann {* internal_clock = clock *}
+   }
+}
+Signals {
+   "clock" In; "reset" In; "start" In; "k[3]" In; "k[2]" In; "k[1]" In; "k[0]" In;
+   "test_si1" In { ScanIn; } "test_se" In; "test_mode" In; "nloss" Out; "nl[3]" Out;
+   "nl[2]" Out; "nl[1]" Out; "nl[0]" Out; "speaker" Out; "test_so1" Out { ScanOut;
+   } "U14/O" Pseudo { ScanIn; } "memory_reg_12__0_/Q" Pseudo { ScanOut; } 
+   "memory_reg_28__0_/Q" Pseudo { ScanOut; } "wr_reg/Q" Pseudo { ScanOut; } 
+   "memory_reg_30__0_/Q" Pseudo { ScanOut; } "U4/O" Pseudo { ScanIn; } "max_reg_1_/Q" Pseudo
+   { ScanOut; } "U24/O" Pseudo { ScanIn; } "memory_reg_2__0_/Q" Pseudo { ScanOut;
+   } "memory_reg_16__0_/Q" Pseudo { ScanOut; } "U13/O" Pseudo { ScanIn; } "gamma_reg_0_/Q" Pseudo
+   { ScanOut; } "U3/O" Pseudo { ScanIn; } "U19/O" Pseudo { ScanIn; } "nloss_reg/Q" Pseudo
+   { ScanOut; } "U23/O" Pseudo { ScanIn; } "memory_reg_6__0_/Q" Pseudo { ScanOut;
+   } "U9/O" Pseudo { ScanIn; } "memory_reg_22__0_/Q" Pseudo { ScanOut; } "U12/O" Pseudo
+   { ScanIn; } "U29/O" Pseudo { ScanIn; } "U2/O" Pseudo { ScanIn; } "U18/O" Pseudo
+   { ScanIn; } "U22/O" Pseudo { ScanIn; } "memory_reg_10__0_/Q" Pseudo { ScanOut;
+   } "memory_reg_26__0_/Q" Pseudo { ScanOut; } "U8/O" Pseudo { ScanIn; } "U11/O" Pseudo
+   { ScanIn; } "address_reg_4_/Q" Pseudo { ScanOut; } "U28/O" Pseudo { ScanIn; } "U1/O" Pseudo
+   { ScanIn; } "s_reg/Q" Pseudo { ScanOut; } "data_in_reg_0_/Q" Pseudo { ScanOut;
+   } "U17/O" Pseudo { ScanIn; } "memory_reg_0__0_/Q" Pseudo { ScanOut; } "U21/O" Pseudo
+   { ScanIn; } "memory_reg_14__0_/Q" Pseudo { ScanOut; } "scan_reg_3_/Q" Pseudo {
+   ScanOut; } "U10/O" Pseudo { ScanIn; } "gamma_reg_4_/Q" Pseudo { ScanOut; } "U27/O" Pseudo
+   { ScanIn; } "count_reg_1_/Q" Pseudo { ScanOut; } "U31/O" Pseudo { ScanIn; } "U16/O" Pseudo
+   { ScanIn; } "memory_reg_4__0_/Q" Pseudo { ScanOut; } "memory_reg_18__0_/Q" Pseudo
+   { ScanOut; } "U20/O" Pseudo { ScanIn; } "memory_reg_20__0_/Q" Pseudo { ScanOut;
+   } "timebase_reg_2_/Q" Pseudo { ScanOut; } "U6/O" Pseudo { ScanIn; } "sound_reg_2_/Q" Pseudo
+   { ScanOut; } "U26/O" Pseudo { ScanIn; } "U30/O" Pseudo { ScanIn; } "memory_reg_8__0_/Q" Pseudo
+   { ScanOut; } "U15/O" Pseudo { ScanIn; } "memory_reg_24__0_/Q" Pseudo { ScanOut;
+   } "nl_reg_0_/Q" Pseudo { ScanOut; } "count_reg2_3_/Q" Pseudo { ScanOut; } "U5/O" Pseudo
+   { ScanIn; } "U25/O" Pseudo { ScanIn; }
+}
+SignalGroups {
+   "_pi" = '"clock" + "k[0]" + "k[1]" + "k[2]" + "k[3]" + "reset" + "start" + "test_si1"
+   + "test_se" + "test_mode"'; // #signals=10
+   "_in" = '"clock" + "reset" + "start" + "k[3]" + "k[2]" + "k[1]" + "k[0]" + "test_si1"
+   + "test_se" + "test_mode"'; // #signals=10
+   "all_inputs" = '"clock" + "k[0]" + "k[1]" + "k[2]" + "k[3]" + "reset" + "start"
+   + "test_si1" + "test_se" + "test_mode"'; // #signals=10
+   "_po" = '"nl[0]" + "nl[1]" + "nl[2]" + "nl[3]" + "nloss" + "speaker" + "test_so1"';
+   // #signals=7
+   "_si" = '"test_si1"' { ScanIn; } // #signals=1
+   "all_outputs" = '"nl[0]" + "nl[1]" + "nl[2]" + "nl[3]" + "nloss" + "speaker" + "test_so1"';
+   // #signals=7
+   "all_ports" = '"all_inputs" + "all_outputs"'; // #signals=17
+   "_clk" = '"clock" + "reset"'; // #signals=2
+   "_so" = '"test_so1"' { ScanOut; } // #signals=1
+   "_out" = '"nloss" + "nl[3]" + "nl[2]" + "nl[1]" + "nl[0]" + "speaker" + "test_so1"';
+   // #signals=7
+}
+Timing {
+   WaveformTable "_allclock_launch_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clock" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "reset" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_multiclock_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clock" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "reset" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_allclock_launch_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clock" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "reset" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_allclock_capture_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clock" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "reset" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+   WaveformTable "_default_WFT_" {
+      Period '100ns';
+      Waveforms {
+         "all_inputs" { 0 { '0ns' D; } }
+         "all_inputs" { 1 { '0ns' U; } }
+         "all_inputs" { Z { '0ns' Z; } }
+         "all_inputs" { N { '0ns' N; } }
+         "all_outputs" { X { '0ns' X; '40ns' X; } }
+         "all_outputs" { H { '0ns' X; '40ns' H; } }
+         "all_outputs" { L { '0ns' X; '40ns' L; } }
+         "all_outputs" { T { '0ns' X; '40ns' T; } }
+         "clock" { P { '0ns' D; '45ns' U; '55ns' D; } }
+         "reset" { P { '0ns' D; '45ns' U; '55ns' D; } }
+      }
+   }
+}
+ScanStructures {
+   ScanChain "1" {
+      ScanLength 4;
+      ScanIn "U31/O";
+      ScanOut "wr_reg/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.timebase_reg_3_" ; "b12.timebase_reg_4_" ; "b12.timebase_reg_5_"
+      ; "b12.wr_reg" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "2" {
+      ScanLength 4;
+      ScanIn "U24/O";
+      ScanOut "memory_reg_30__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_28__1_" ; "b12.memory_reg_29__0_" ; "b12.memory_reg_29__1_"
+      ; "b12.memory_reg_30__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "3" {
+      ScanLength 4;
+      ScanIn "U26/O";
+      ScanOut "nloss_reg/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.nl_reg_1_" ; "b12.nl_reg_2_" ; "b12.nl_reg_3_" ; "b12.nloss_reg"
+      ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "4" {
+      ScanLength 4;
+      ScanIn "U28/O";
+      ScanOut "scan_reg_3_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.scan_reg_0_" ; "b12.scan_reg_1_" ; "b12.scan_reg_2_" ; "b12.scan_reg_3_"
+      ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "5" {
+      ScanLength 4;
+      ScanIn "U30/O";
+      ScanOut "timebase_reg_2_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.speaker_reg" ; "b12.timebase_reg_0_" ; "b12.timebase_reg_1_"
+      ; "b12.timebase_reg_2_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "6" {
+      ScanLength 4;
+      ScanIn "U25/O";
+      ScanOut "nl_reg_0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_30__1_" ; "b12.memory_reg_31__0_" ; "b12.memory_reg_31__1_"
+      ; "b12.nl_reg_0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "7" {
+      ScanLength 4;
+      ScanIn "U27/O";
+      ScanOut "s_reg/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.num_reg_0_" ; "b12.num_reg_1_" ; "b12.play_reg" ; "b12.s_reg"
+      ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "8" {
+      ScanLength 4;
+      ScanIn "U29/O";
+      ScanOut "sound_reg_2_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.scan_reg_4_" ; "b12.sound_reg_0_" ; "b12.sound_reg_1_" ; "b12.sound_reg_2_"
+      ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "9" {
+      ScanLength 4;
+      ScanIn "U17/O";
+      ScanOut "memory_reg_16__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_14__1_" ; "b12.memory_reg_15__0_" ; "b12.memory_reg_15__1_"
+      ; "b12.memory_reg_16__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "10" {
+      ScanLength 4;
+      ScanIn "U19/O";
+      ScanOut "memory_reg_20__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_18__1_" ; "b12.memory_reg_19__0_" ; "b12.memory_reg_19__1_"
+      ; "b12.memory_reg_20__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "11" {
+      ScanLength 4;
+      ScanIn "U21/O";
+      ScanOut "memory_reg_24__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_22__1_" ; "b12.memory_reg_23__0_" ; "b12.memory_reg_23__1_"
+      ; "b12.memory_reg_24__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "12" {
+      ScanLength 4;
+      ScanIn "U23/O";
+      ScanOut "memory_reg_28__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_26__1_" ; "b12.memory_reg_27__0_" ; "b12.memory_reg_27__1_"
+      ; "b12.memory_reg_28__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "13" {
+      ScanLength 4;
+      ScanIn "U18/O";
+      ScanOut "memory_reg_18__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_16__1_" ; "b12.memory_reg_17__0_" ; "b12.memory_reg_17__1_"
+      ; "b12.memory_reg_18__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "14" {
+      ScanLength 4;
+      ScanIn "U20/O";
+      ScanOut "memory_reg_22__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_20__1_" ; "b12.memory_reg_21__0_" ; "b12.memory_reg_21__1_"
+      ; "b12.memory_reg_22__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "15" {
+      ScanLength 4;
+      ScanIn "U22/O";
+      ScanOut "memory_reg_26__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_24__1_" ; "b12.memory_reg_25__0_" ; "b12.memory_reg_25__1_"
+      ; "b12.memory_reg_26__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "16" {
+      ScanLength 4;
+      ScanIn "U12/O";
+      ScanOut "memory_reg_6__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_4__1_" ; "b12.memory_reg_5__0_" ; "b12.memory_reg_5__1_"
+      ; "b12.memory_reg_6__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "17" {
+      ScanLength 4;
+      ScanIn "U14/O";
+      ScanOut "memory_reg_10__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_8__1_" ; "b12.memory_reg_9__0_" ; "b12.memory_reg_9__1_"
+      ; "b12.memory_reg_10__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "18" {
+      ScanLength 4;
+      ScanIn "U16/O";
+      ScanOut "memory_reg_14__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_12__1_" ; "b12.memory_reg_13__0_" ; "b12.memory_reg_13__1_"
+      ; "b12.memory_reg_14__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "19" {
+      ScanLength 4;
+      ScanIn "U11/O";
+      ScanOut "memory_reg_4__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_2__1_" ; "b12.memory_reg_3__0_" ; "b12.memory_reg_3__1_"
+      ; "b12.memory_reg_4__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "20" {
+      ScanLength 4;
+      ScanIn "U13/O";
+      ScanOut "memory_reg_8__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_6__1_" ; "b12.memory_reg_7__0_" ; "b12.memory_reg_7__1_"
+      ; "b12.memory_reg_8__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "21" {
+      ScanLength 4;
+      ScanIn "U15/O";
+      ScanOut "memory_reg_12__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_10__1_" ; "b12.memory_reg_11__0_" ; "b12.memory_reg_11__1_"
+      ; "b12.memory_reg_12__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "22" {
+      ScanLength 4;
+      ScanIn "U10/O";
+      ScanOut "memory_reg_2__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.memory_reg_0__1_" ; "b12.memory_reg_1__0_" ; "b12.memory_reg_1__1_"
+      ; "b12.memory_reg_2__0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "23" {
+      ScanLength 4;
+      ScanIn "U2/O";
+      ScanOut "count_reg2_3_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.count_reg2_0_" ; "b12.count_reg2_1_" ; "b12.count_reg2_2_"
+      ; "b12.count_reg2_3_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "24" {
+      ScanLength 4;
+      ScanIn "U4/O";
+      ScanOut "data_in_reg_0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.counter_reg_0_" ; "b12.counter_reg_1_" ; "b12.counter_reg_2_"
+      ; "b12.data_in_reg_0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "25" {
+      ScanLength 4;
+      ScanIn "U6/O";
+      ScanOut "gamma_reg_4_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.gamma_reg_1_" ; "b12.gamma_reg_2_" ; "b12.gamma_reg_3_" ; "b12.gamma_reg_4_"
+      ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "26" {
+      ScanLength 4;
+      ScanIn "U9/O";
+      ScanOut "memory_reg_0__0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.max_reg_2_" ; "b12.max_reg_3_" ; "b12.max_reg_4_" ; "b12.memory_reg_0__0_"
+      ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "27" {
+      ScanLength 5;
+      ScanIn "U1/O";
+      ScanOut "address_reg_4_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.address_reg_0_" ; "b12.address_reg_1_" ; "b12.address_reg_2_"
+      ; "b12.address_reg_3_" ; "b12.address_reg_4_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "28" {
+      ScanLength 4;
+      ScanIn "U3/O";
+      ScanOut "count_reg_1_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.count_reg2_4_" ; "b12.count_reg2_5_" ; "b12.count_reg_0_" ; 
+      "b12.count_reg_1_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "29" {
+      ScanLength 4;
+      ScanIn "U5/O";
+      ScanOut "gamma_reg_0_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.data_in_reg_1_" ; "b12.data_out_reg_0_" ; "b12.data_out_reg_1_"
+      ; "b12.gamma_reg_0_" ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "30" {
+      ScanLength 4;
+      ScanIn "U8/O";
+      ScanOut "max_reg_1_/Q";
+      ScanInversion 0;
+      ScanCellType  { CellIn "SI"; CellOut "Q"; }
+      ScanCells { "b12.ind_reg_0_" ; "b12.ind_reg_1_" ; "b12.max_reg_0_" ; "b12.max_reg_1_"
+      ; }
+      ScanMasterClock "clock" ;
+   }
+   ScanChain "sccompin0" {
+      ScanLength 6; // compressor length
+      ScanIn "test_si1";
+   }
+   ScanChain "sccompout0" {
+      ScanLength 6; // compressor length
+      ScanOut "test_so1";
+   }
+   ScanChainGroups {
+      "core_group" { "1"; "2"; "3"; "4"; "5"; "6"; "7"; "8"; "9"; "10"; "11"; "12"; "13"; "14"; 
+         "15"; "16"; "17"; "18"; "19"; "20"; "21"; "22"; "23"; "24"; "25"; "26"; "27"; "28"; "29"; 
+         "30"; }
+      "load_group" { "sccompin0"; }
+      "unload_group" { "sccompout0"; }
+   }
+}
+PatternBurst "_burst_" {
+   PatList { "_pattern_" {
+   }
+}}
+PatternExec {
+   PatternBurst "_burst_";
+}
+UserKeywords CompressorStructures;
+CompressorStructures {
+   Compressor "b12_U_decompressor_ScanCompression_mode" {
+      LoadGroup "load_group";
+      CoreGroup "core_group";
+      Modes 1;
+      Mode 0 {
+         ModeControls { }
+         Connection 0 "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14"
+         "15" "16" "17" "18" "19" "20" "21" "22" "23" "24" "25" "26" "27" "28" "29"
+         "30";
+      }
+   }
+   Compressor "b12_U_compressor_ScanCompression_mode" {
+      UnloadGroup "unload_group";
+      CoreGroup "core_group";
+      Mode {
+         Connection "1" 0;
+         Connection "2" 0;
+         Connection "3" 0;
+         Connection "4" 0;
+         Connection "5" 0;
+         Connection "6" 0;
+         Connection "7" 0;
+         Connection "8" 0;
+         Connection "9" 0;
+         Connection "10" 0;
+         Connection "11" 0;
+         Connection "12" 0;
+         Connection "13" 0;
+         Connection "14" 0;
+         Connection "15" 0;
+         Connection "16" 0;
+         Connection "17" 0;
+         Connection "18" 0;
+         Connection "19" 0;
+         Connection "20" 0;
+         Connection "21" 0;
+         Connection "22" 0;
+         Connection "23" 0;
+         Connection "24" 0;
+         Connection "25" 0;
+         Connection "26" 0;
+         Connection "27" 0;
+         Connection "28" 0;
+         Connection "29" 0;
+         Connection "30" 0;
+      }
+   }
+}
+Procedures {
+   "multiclock_capture" {
+      W "_multiclock_capture_WFT_";
+      C { "all_inputs"=0NNNN0NNN1; "all_outputs"=\r7 X ; }
+      F { "test_mode"=1; }
+      V { "_pi"=\r10 # ; "_po"=\r7 # ; }
+   }
+   "allclock_capture" {
+      W "_allclock_capture_WFT_";
+      C { "all_inputs"=0NNNN0NNN1; "all_outputs"=\r7 X ; }
+      F { "test_mode"=1; }
+      V { "_pi"=\r10 # ; "_po"=\r7 # ; }
+   }
+   "allclock_launch" {
+      W "_allclock_launch_WFT_";
+      C { "all_inputs"=0NNNN0NNN1; "all_outputs"=\r7 X ; }
+      F { "test_mode"=1; }
+      V { "_pi"=\r10 # ; "_po"=\r7 # ; }
+   }
+   "allclock_launch_capture" {
+      W "_allclock_launch_capture_WFT_";
+      C { "all_inputs"=0NNNN0NNN1; "all_outputs"=\r7 X ; }
+      F { "test_mode"=1; }
+      V { "_pi"=\r10 # ; "_po"=\r7 # ; }
+   }
+   "load_unload" {
+      W "_default_WFT_";
+      C { "all_inputs"=0NNNN0NNN1; "all_outputs"=\r7 X ; }
+      "ScanCompression_mode_pre_shift": V { "test_se"=1; }
+      Shift { ActiveScanChains "unload_group" "load_group" "core_group";
+         W "_default_WFT_";
+         V { "_clk"=P0; "_si"=#; "_so"=#; }
+      }
+   }
+}
+MacroDefs {
+   "test_setup" {
+      W "_default_WFT_";
+      C { "all_inputs"=\r10 N ; "all_outputs"=\r7 X ; }
+      V { "clock"=0; "reset"=0; "test_mode"=1; }
+      V { }
+   }
+}
+Pattern "_pattern_" {
+   W "_multiclock_capture_WFT_";
+   "precondition all Signals": C { "_pi"=\r10 0 ; "_po"=\r7 X ; }
+   Macro "test_setup";
+   Ann {* chain_test *}
+   "pattern 0": Call "load_unload" { 
+      "test_si1"=001100; }
+   Call "multiclock_capture" { 
+      "_pi"=0010000111; "_po"=HLLHHLH; }
+   "pattern 1": Call "load_unload" { 
+      "test_so1"=HLHLLH; "test_si1"=011111; }
+   Call "multiclock_capture" { 
+      "_pi"=01000P0011; "_po"=HHHHHHL; }
+   "pattern 2": Call "load_unload" { 
+      "test_so1"=LLLLLH; "test_si1"=010000; }
+   Call "multiclock_capture" { 
+      "_pi"=P010001001; "_po"=LLLLLLH; }
+   "pattern 3": Call "load_unload" { 
+      "test_so1"=HLHLHL; "test_si1"=111011; }
+   Call "multiclock_capture" { 
+      "_pi"=P110000101; "_po"=HHHLHHL; }
+   "pattern 4": Call "load_unload" { 
+      "test_so1"=LHLHHH; "test_si1"=010101; }
+   Call "multiclock_capture" { 
+      "_pi"=P000000001; "_po"=LHLHLHH; }
+   "pattern 5": Call "load_unload" { 
+      "test_so1"=HHLLHH; "test_si1"=011011; }
+   Call "multiclock_capture" { 
+      "_pi"=P100001011; "_po"=HHHLHHL; }
+   "pattern 6": Call "load_unload" { 
+      "test_so1"=HHLHLL; "test_si1"=001010; }
+   Call "multiclock_capture" { 
+      "_pi"=P010101001; "_po"=HLHLHLH; }
+   "pattern 7": Call "load_unload" { 
+      "test_so1"=LHLHLL; "test_si1"=000101; }
+   Call "multiclock_capture" { 
+      "_pi"=P011000001; "_po"=LHLHLHL; }
+   "pattern 8": Call "load_unload" { 
+      "test_so1"=LHLHHH; "test_si1"=010001; }
+   Call "multiclock_capture" { 
+      "_pi"=P001100001; "_po"=LHLLLHH; }
+   "pattern 9": Call "load_unload" { 
+      "test_so1"=HHHLLL; "test_si1"=001100; }
+   Call "multiclock_capture" { 
+      "_pi"=P001000001; "_po"=HLLHHLH; }
+   "pattern 10": Call "load_unload" { 
+      "test_so1"=LLHHLL; "test_si1"=001000; }
+   Call "multiclock_capture" { 
+      "_pi"=P010100001; "_po"=HLLLHLH; }
+   "pattern 11": Call "load_unload" { 
+      "test_so1"=LHLHLL; "test_si1"=001101; }
+   Call "multiclock_capture" { 
+      "_pi"=P111101101; "_po"=HHLHHHH; }
+   "pattern 12": Call "load_unload" { 
+      "test_so1"=HLHLHH; "test_si1"=011010; }
+   Call "multiclock_capture" { 
+      "_pi"=P101000001; "_po"=HLHLHLL; }
+   "pattern 13": Call "load_unload" { 
+      "test_so1"=LLHHLL; "test_si1"=001110; }
+   Call "multiclock_capture" { 
+      "_pi"=P010100101; "_po"=HLHHHLH; }
+   "pattern 14": Call "load_unload" { 
+      "test_so1"=LLHHLH; "test_si1"=011100; }
+   Call "multiclock_capture" { 
+      "_pi"=P111001101; "_po"=HLLHHLL; }
+   "pattern 15": Call "load_unload" { 
+      "test_so1"=LHHHHH; "test_si1"=101001; }
+   Call "multiclock_capture" { 
+      "_pi"=P000000101; "_po"=HHLLHHH; }
+   "pattern 16": Call "load_unload" { 
+      "test_so1"=HHHLHL; "test_si1"=000101; }
+   Call "multiclock_capture" { 
+      "_pi"=P000100001; "_po"=LHLHLHL; }
+   "pattern 17": Call "load_unload" { 
+      "test_so1"=LLHHHH; "test_si1"=010101; }
+   Call "multiclock_capture" { 
+      "_pi"=P001100001; "_po"=LHLHLHH; }
+   "pattern 18": Call "load_unload" { 
+      "test_so1"=HLHLLH; "test_si1"=100101; }
+   Call "multiclock_capture" { 
+      "_pi"=P100100101; "_po"=LHLHLHL; }
+   "pattern 19": Call "load_unload" { 
+      "test_so1"=LHHLHH; "test_si1"=010011; }
+   Call "multiclock_capture" { 
+      "_pi"=P000100001; "_po"=LHHLLHH; }
+   "pattern 20": Call "load_unload" { 
+      "test_so1"=HHHHLL; "test_si1"=110111; }
+   Call "multiclock_capture" { 
+      "_pi"=P000000001; "_po"=LHHHLHH; }
+   "pattern 21": Call "load_unload" { 
+      "test_so1"=LHHLLL; "test_si1"=110100; }
+   Call "multiclock_capture" { 
+      "_pi"=P011000001; "_po"=LLLHLLH; }
+   "pattern 22": Call "load_unload" { 
+      "test_so1"=LLHLLL; "test_si1"=001011; }
+   Call "multiclock_capture" { 
+      "_pi"=P100001101; "_po"=HHHLHHH; }
+   "pattern 23": Call "load_unload" { 
+      "test_so1"=LLLHHL; "test_si1"=001111; }
+   Call "multiclock_capture" { 
+      "_pi"=P010101001; "_po"=HHHHHHH; }
+   "pattern 24": Call "load_unload" { 
+      "test_so1"=HLLHHH; "test_si1"=011000; }
+   Call "multiclock_capture" { 
+      "_pi"=P111101101; "_po"=HLLLHLL; }
+   "pattern 25": Call "load_unload" { 
+      "test_so1"=HHHLLH; "test_si1"=011001; }
+   Call "multiclock_capture" { 
+      "_pi"=P111101101; "_po"=HHLLHHL; }
+   "pattern 26": Call "load_unload" { 
+      "test_so1"=HLHLLL; "test_si1"=111101; }
+   Call "multiclock_capture" { 
+      "_pi"=P101100001; "_po"=HHLHHHL; }
+   "pattern 27": Call "load_unload" { 
+      "test_so1"=HHLLHH; "test_si1"=011110; }
+   Call "multiclock_capture" { 
+      "_pi"=P011101101; "_po"=HLHHHLL; }
+   "pattern 28": Call "load_unload" { 
+      "test_so1"=LHLLLH; "test_si1"=011111; }
+   Call "multiclock_capture" { 
+      "_pi"=P101100101; "_po"=HHHHHHL; }
+   "pattern 29": Call "load_unload" { 
+      "test_so1"=HHHHLH; "test_si1"=100111; }
+   Call "multiclock_capture" { 
+      "_pi"=P011001101; "_po"=LHHHLHL; }
+   "pattern 30": Call "load_unload" { 
+      "test_so1"=LHHHLH; "test_si1"=100000; }
+   Call "multiclock_capture" { 
+      "_pi"=P110100001; "_po"=LLLLLLL; }
+   "pattern 31": Call "load_unload" { 
+      "test_so1"=LHLHHL; "test_si1"=110110; }
+   Call "multiclock_capture" { 
+      "_pi"=P101000101; "_po"=LLHHLLH; }
+   "pattern 32": Call "load_unload" { 
+      "test_so1"=HLHHLL; "test_si1"=000110; }
+   Call "multiclock_capture" { 
+      "_pi"=P111100001; "_po"=LLHHLLL; }
+   "pattern 33": Call "load_unload" { 
+      "test_so1"=LLHHLL; "test_si1"=000101; }
+   Call "multiclock_capture" { 
+      "_pi"=P110000101; "_po"=LHLHLHL; }
+   "pattern 34": Call "load_unload" { 
+      "test_so1"=LHHLHH; "test_si1"=010010; }
+   Call "multiclock_capture" { 
+      "_pi"=P001100101; "_po"=LLHLLLH; }
+   "pattern 35": Call "load_unload" { 
+      "test_so1"=LHLLHH; "test_si1"=100101; }
+   Call "multiclock_capture" { 
+      "_pi"=P001000001; "_po"=LHLHLHL; }
+   "pattern 36": Call "load_unload" { 
+      "test_so1"=LLHLLH; "test_si1"=100010; }
+   Call "multiclock_capture" { 
+      "_pi"=P111001101; "_po"=LLHLLLL; }
+   "pattern 37": Call "load_unload" { 
+      "test_so1"=LLLHHH; "test_si1"=100100; }
+   Call "multiclock_capture" { 
+      "_pi"=P010100101; "_po"=LLLHLLL; }
+   "pattern 38": Call "load_unload" { 
+      "test_so1"=LLHLHH; "test_si1"=100001; }
+   Call "multiclock_capture" { 
+      "_pi"=P101001001; "_po"=LHLLLHL; }
+   "pattern 39": Call "load_unload" { 
+      "test_so1"=LLHLLH; "test_si1"=100011; }
+   Call "multiclock_capture" { 
+      "_pi"=P101001101; "_po"=LHHLLHL; }
+   "pattern 40": Call "load_unload" { 
+      "test_so1"=LLHHLH; "test_si1"=100011; }
+   Ann {* Xs_are_explicit *}
+   Call "multiclock_capture" { 
+      "_pi"=P101001101; "_po"=XXXXXXX; }
+   "end 40 unload": Call "load_unload" { 
+      "test_so1"=XXXXXX; }
+}
+
+// Patterns reference 127 V statements, generating 337 test cycles
