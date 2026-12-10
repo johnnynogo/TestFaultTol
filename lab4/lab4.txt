@@ -97,7 +97,20 @@
         VERDICT: YES
 
 ### A.3
-    Prediction: lower, i think there will be some problems based on the stuff we did in A2. The patterns will be basic-scan, from user manual. No clue about amount of stuck-at patterns
+    PREDICTION: lower, i think there will be some problems based on the stuff we did in A2. The patterns will be basic-scan, from user manual. No clue about amount of stuck-at patterns
+
+    RESULTS : 
+        LOS 368 342 0 0 26 0(0/0) 23(23/0) 92.93% 92.93% 287
+        # 40 faults DI=40
+        str AN U30/I2
+    
+    In A.1 predicted 432 transition faults, TestMax gives 368. Diff shows 32 sites with stuck-at faults but no transition faults: the clock port and all 9 CK pins; the reset port, U3/I1, U3/O and all 9 RESET pins; and the test_se port and all 9 SE pins. These are the clock, reset and scan-enable networks. 32 * 2 = 64 faults, and 432 - 64 = 368. TestMAX doesn't place transition faults on these networks, because they carry no data that has to arrive within one clock period.
+
+
+    
+
+
+
 
 
 ## Part B - Launch on Capture, and the Launch Modes Compared (b06)
