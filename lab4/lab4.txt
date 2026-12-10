@@ -177,20 +177,33 @@
 
     3. Row 05 and 03 have same coverage because the difference is that no constraint on test_se for row 05. But that "constraint" is already "implemented" inside -nopi_changes as test_se is a PI and already is constrained. -nopi_changes holds test_se, in LOC the launch only works when test_se=0, so ATPG chooses 0 anyway. -nopi_changes holds all PIs It would not be useless with -pi_changes. If it is not constraines with -pi_changes, then test_se could switch to 1 between launch and capture, so the capture could become a shift - not a real LOC test. 
 
-    Test time. In Lab 3 you found that the tool counts, for N patterns on a chain of L cells, (N + 1) · (L + 1) shift-phase cycles (one extra vector with test_se = 1 before each shift phase), 2 cycles of test_setup and the cycles between load and unload: 1 for the chain test (pattern 0) and k for each of the other N − 1 patterns. Compute k for rows 01, 02, 03 and 04 from the test cycles of the table. Then explain each k by reading one pattern of run/sweep_delay/<row>.stil (grep -n -A8 '"pattern 2"'): count the Call of the procedures between two load_unload, and say what each one does (which one forces the inputs, launches, captures).
-    4. row 01: N=17, L=9 -> k=1
-       row 02: N=23, L=9 -> k=4.18
-       row 03: N=12, L=9 -> k=16.36
-       row 04: N=25, L=9 -> k=3.17
-       row 05: N=13, L=9 -> k=14.33
+    4. 01 (stuck-at): k=1 multiclock_capture: force PIs, measure POs, capture pulse
+       02 (LOS): k=2 multiclock_capture #1 (before load): force V1's PIs, no clock -> multiclock_capture #2 (after load):  force V2's PIs, measure, capture pulse
+       03 (LOC, held): k=3  multiclock_capture: unclocked cycle, forces the PIs (held from here on) -> allclock_launch:  launch pulse (V1 -> V2 = next state) -> allclock_capture: capture pulse
+       04 (LOC, pi): k=2 allclock_launch:  PIs forced with the launch pulse -> allclock_capture: new PIs forced with the capture pulse
+       05: k=3 same as row 03 (same settings except the test_se constraint)
 
-    Which faults are detected by no transition setting (rows 02, 03, 04)? (comm -12 <(./list_faults.sh run/sweep_delay/02_los_faults.txt | sort) <(./list_faults.sh run/sweep_delay/03_loc_nopi_faults.txt | sort) | comm -12 - <(./list_faults.sh run/sweep_delay/04_loc_pi_faults.txt | sort).)
-    5. 
+    Which faults are detected by no transition setting (rows 02, 03, 04)?
+    5. stf  AN  U32/I1 || stf  AN  U33/I2 || str  AN  U23/I2 || str  AN  U41/I2 || str  AN  U45/I1 || str  AN  U50/I2 - 6 ATPG untestable faults by no transition setting. 
 
 
 
 ## Part C - Scan Compression on b12
 ### C.1
+    PREDICTION:
+
+    RESULTS
+
+    QUESTIONS
+    Which ports were added? Which one selects the test mode? Are the scan-outs dedicated pins, or shared with functional outputs as in Lab 3?
+    1. 
+
+    Compare the two report_area totals. In Lab 3 the area did not change with scan insertion (the library gives the scan cell the area of the flip-flop): what has been added now?
+    2. 
+
+    report_scan_path prints one test mode: which one, and how many chains does it list? Where will you find the internal chains of the compressed mode (C.2, C.3)?
+    3. 
+
 ### C.2
 ### C.3
 ### C.4
