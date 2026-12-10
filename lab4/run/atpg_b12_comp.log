@@ -1,0 +1,227 @@
+
+                             Synopsys TestMAX (TM) 
+                                  TetraMAX (R)
+
+               Version V-2023.12-SP1 for linux64 - Jan 16, 2024  
+
+                    Copyright (c) 1996 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+
+ Tcl mode is on by default. Use -notcl to run in native mode.
+ Executing startup file "/usr/local/synopsys/syn/V-2023.12-SP1/admin/setup/tmaxtcl.rc".
+read_netlist ../pdt2002.v -format verilog -insensitive -library
+ Begin reading netlist ( ../pdt2002.v )...
+ End parsing Verilog file ../pdt2002.v with 0 errors.
+ End reading netlist: #modules=35, top=logic_1, #lines=291, CPU_time=0.00 sec, Memory=0MB
+read_netlist b12_scan.v -format verilog -insensitive
+ Begin reading netlist ( b12_scan.v )...
+ End parsing Verilog file b12_scan.v with 0 errors.
+ End reading netlist: #modules=4, top=b12, #lines=1319, CPU_time=0.01 sec, Memory=0MB
+run_build_model b12
+ ------------------------------------------------------------------------------
+ Begin build model for topcut = b12 ...
+ ------------------------------------------------------------------------------
+ There were 252 primitives and 0 faultable pins removed during model optimizations
+ End build model: #primitives=1140, CPU_time=0.01 sec, Memory=1MB
+ ------------------------------------------------------------------------------
+ Begin learning analyses...
+ End learning analyses, total learning CPU time=0.02 sec.
+ ------------------------------------------------------------------------------
+set_drc b12_scancompress.spf
+run_drc
+ ------------------------------------------------------------------------------
+ Begin scan design rules checking...
+ ------------------------------------------------------------------------------
+ Begin reading test protocol file b12_scancompress.spf...
+ End parsing STIL file b12_scancompress.spf with 0 errors.
+ Test protocol file reading completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin simulating test protocol procedures...
+ Test protocol simulation completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin compressor chain I/O checking: #undefined_io=8 ...
+ End compressor chain output checking: #resolved=4, #ambiguous=0, #failed=0, #undefined_inputs=4
+ Begin scan chain operation checking...
+ Chain 1 successfully traced with 31 scan_cells.
+ Chain 2 successfully traced with 30 scan_cells.
+ Chain 3 successfully traced with 30 scan_cells.
+ Chain 4 successfully traced with 30 scan_cells.
+ Scan chain operation checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin clock rules checking...
+ Clock rules checking completed, CPU time=0.00 sec.
+ Performing clock grouping analysis for 2 clocks.
+ Clock grouping results: #pairs=0, #groups=0, #serial_pairs=0, #disturbed_pairs=0, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin tracing connection cones...
+ Tracing connection cones completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin nonscan rules checking...
+ Nonscan cell summary: #DFF=0  #DLAT=0  #RAM_outs=0  tla_usage_type=none
+ Nonscan rules checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin compressor rules checking...
+ Warning: Rule R11 (X on chain affects observability of other chains) was violated 3 times.
+ Compressor rules checking completed: #chains=4, #scanins=3, #scanouts=3, #shifts=32, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin DRC dependent learning...
+ Fast-sequential depth results: control=0(0), observe=0(0), detect=0(0), CPU time=0.00 sec
+ DRC dependent learning completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin set operation for load unload constant latches...
+ Set operation for load unload constant latches completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ DRC Summary Report
+ ------------------------------------------------------------------------------
+ Warning: Rule R11 (X on chain affects observability of other chains) was violated 3 times.
+ There were 3 violations that occurred during DRC process.
+ Design rules checking was successful, total CPU time=0.01 sec.
+ ------------------------------------------------------------------------------
+report_scan_chains
+ chain             group         length  input_id  output_id  compressor connections
+ ----------------  ------------  ------  --------  ---------  --------------------------------------
+ 1                 core_group        31       149       1029
+ 2                 core_group        30       914       1052
+ 3                 core_group        30       296       1073
+ 4                 core_group        30       367       1049
+report_compressors -load -verbose
+ --------   ------   -------   --------   ------   -------------------------------------
+ name       type     #inputs   #outputs   #modes   mode controls
+ --------   ------   -------   --------   ------   -------------------------------------
+ b12_U_decompressor_ScanCompression_mode   load           2          4        2   Mode 0: test_si3=0
+                                                   Mode 1: test_si3=1
+ --------------------------------   -----   ------   -----------------------------------
+ external port connection           input   output   external chain connection
+ --------------------------------   -----   ------   -----------------------------------
+ test_si1                               0        0   1 
+ test_si2                               1        1   2 
+                                      ---        2   3 
+                                      ---        3   4 
+ ---------   ---   ---------------------------------------------------------------------------
+ output_id   inv   ports connected to output for mode 0
+ ---------   ---   ---------------------------------------------------------------------------
+         0   no    test_si1 
+         1   no    test_si2 
+         2   no    test_si2 
+         3   no    test_si1 
+ ---------   ---   ---------------------------------------------------------------------------
+ output_id   inv   ports connected to output for mode 1
+ ---------   ---   ---------------------------------------------------------------------------
+         0   no    test_si1 
+         1   no    test_si2 
+         2   no    test_si1 
+         3   no    test_si2 
+ 
+report_compressors -unload -verbose
+ --------   ------   -------   --------   ------   -------------------------------------
+ name       type     #inputs   #outputs   #modes   mode controls
+ --------   ------   -------   --------   ------   -------------------------------------
+ b12_U_compressor_ScanCompression_mode   unload         4          3        1   
+ Unload compression type = no_x_compression
+ --------------------------------   -----   ------   -----------------------------------
+ external chain connection          input   output   external port connection
+ --------------------------------   -----   ------   -----------------------------------
+ 1                                      0        0   test_so1 
+ 2                                      1        1   test_so2 
+ 3                                      2        2   test_so3 
+ 4                                      3      ---
+ ---------   ---   ---------------------------------------------------------------------------
+ output_id   inv   chains connected to output
+ ---------   ---   ---------------------------------------------------------------------------
+         0   no    1 2 
+         1   no    1 3 
+         2   no    1 4 
+ 
+report_nonscan_cells -summary
+ Nonscan cell summary: #DFF=0  #DLAT=0  #RAM_outs=0  tla_usage_type=none
+set_faults -model stuck
+set_faults -summary verbose
+set_faults -fault_coverage
+ Warning: Unused gate deletion affects fault coverage calculation. (M245)
+add_faults -all
+ 6932 faults were added to fault list.
+run_atpg -auto_compression
+ 
+ ATPG performed for stuck fault model using internal pattern source.
+ ----------------------------------------------------------
+ #patterns     #faults     #ATPG faults  test      process
+ stored     detect/active  red/au/abort  coverage  CPU time
+ ---------  -------------  ------------  --------  --------
+ Begin deterministic ATPG: #uncollapsed_faults=5691, abort_limit=10...
+ 32           4698    993         0/0/0    84.87%      0.02
+ 64            646    347         0/0/0    94.19%      0.03
+ 96            303     44         0/0/0    98.56%      0.04
+ 114            43      0         1/0/0    99.19%      0.04
+ Compressor unload adjustment completed: #patterns_adjusted=114, #patterns_added=1, CPU time=0.00 sec.
+ 
+     Uncollapsed Stuck Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT       6874
+   detected_by_simulation         DS      (5690)
+   detected_by_implication        DI      (1184)
+ Possibly detected                PT          0
+ Undetectable                     UD          2
+   undetectable-redundant         UR         (2)
+ ATPG untestable                  AU         56
+   atpg_untestable-not_detected   AN        (56)
+ Not detected                     ND          0
+ -----------------------------------------------
+ total faults                              6932
+ test coverage                            99.19%
+ fault coverage                           99.16%
+ -----------------------------------------------
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                         115
+     #basic_scan patterns                   115
+ -----------------------------------------------
+            CPU Usage Summary Report
+ -----------------------------------------------
+ Total CPU time                            0.04
+ -----------------------------------------------
+report_summaries
+     Uncollapsed Stuck Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT       6874
+   detected_by_simulation         DS      (5690)
+   detected_by_implication        DI      (1184)
+ Possibly detected                PT          0
+ Undetectable                     UD          2
+   undetectable-redundant         UR         (2)
+ ATPG untestable                  AU         56
+   atpg_untestable-not_detected   AN        (56)
+ Not detected                     ND          0
+ -----------------------------------------------
+ total faults                              6932
+ test coverage                            99.19%
+ fault coverage                           99.16%
+ -----------------------------------------------
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                         115
+     #basic_scan patterns                   115
+ -----------------------------------------------
+write_faults b12_comp_faults.txt -all -uncollapsed -replace
+ Write faults completed: 6932 faults were written into file "b12_comp_faults.txt".
+write_patterns b12_comp.stil -format stil -replace
+ Patterns written reference 349 V statements, generating 3945 test cycles
+ End writing file 'b12_comp.stil' with 115 patterns, File_size = 61663, CPU_time = 0.0 sec.
+quit
