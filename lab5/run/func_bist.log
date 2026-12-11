@@ -2,8 +2,8 @@ Reading pref.tcl
 
 # 2023.4
 
-# vsim -c -onfinish stop -voptargs="+acc" func.tb_b10_wrapper -do "../func_bist.tcl" -GPHASE_SHIFTER=0 -GCOUNTER_STOP=500 -GGOLDEN_SIGNATURE=X"A88DEC5B" -GLFSR_SEED=1234 
-# Start time: 18:43:34 on Dec 11,2026
+# vsim -c -onfinish stop -voptargs="+acc" func.tb_b10_wrapper -do "../func_bist.tcl" -GPHASE_SHIFTER=0 -GCOUNTER_STOP=10000 -GGOLDEN_SIGNATURE=X"A88DEC5B" -GLFSR_SEED=1234 
+# Start time: 18:58:16 on Dec 11,2026
 # ** Note: (vsim-3812) Design is being optimized...
 # ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility.
 # ** Note: (vopt-143) Recognized 1 FSM in architecture body "lbist_state_machine(RTL)".
@@ -57,14 +57,14 @@ Reading pref.tcl
 #    Time: 0 ns  Iteration: 0  Instance: /tb_b10_wrapper/u_b10_wrapper/lbist_i/controller_i/test_counter_i
 # ** Warning: NUMERIC_STD.">=": metavalue detected, returning FALSE
 #    Time: 0 ns  Iteration: 0  Instance: /tb_b10_wrapper/u_b10_wrapper/lbist_i/controller_i/test_counter_i
-# ** Note: BIST: session of 501 clock cycles (COUNTER_STOP = 500)
-#    Time: 50750 ns  Iteration: 3  Instance: /tb_b10_wrapper
+# ** Note: BIST: session of 10001 clock cycles (COUNTER_STOP = 10000)
+#    Time: 1000750 ns  Iteration: 3  Instance: /tb_b10_wrapper
 # ** Note: BIST: golden    = A88DEC5B
-#    Time: 50750 ns  Iteration: 3  Instance: /tb_b10_wrapper
+#    Time: 1000750 ns  Iteration: 3  Instance: /tb_b10_wrapper
 # ** Note: BIST: result = NOGO
-#    Time: 50750 ns  Iteration: 3  Instance: /tb_b10_wrapper
+#    Time: 1000750 ns  Iteration: 3  Instance: /tb_b10_wrapper
 # Break in Process line__65 at ../rtl/b10_wrapper_testbench.vhd line 74
 # Stopped at ../rtl/b10_wrapper_testbench.vhd line 74
-# BIST: signature = 481A45EC
-# End time: 18:43:35 on Dec 11,2026, Elapsed time: 0:00:01
+# BIST: signature = 5475A8C8
+# End time: 18:58:17 on Dec 11,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 3
