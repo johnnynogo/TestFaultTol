@@ -191,21 +191,54 @@
 ## Part C - Scan Compression on b12
 ### C.1
     PREDICTION:
+    1. L = ceiling(N_FF / N_externalchains) = ceiling(121/3) = 41 -> 3 chains
+    2. L = ceiling(N_FF / N_internalchains) = ceiling(121/4) = 31 -> 4 internal chains.
+    3. One cycle per cell of the longest the chain: Bypass=41 and Compressed=31 cycles. 
+    4. One scan-in per external chain, one scan-out per external chain, 1 scan-enable port, 1 mode port (extra). -> 3+3+1+1 = 8.
 
     RESULTS
+    before: module b12 ( clock, reset, start, k, nloss, nl, speaker );
+    after:  module b12 ( clock, reset, start, k, nloss, nl, speaker, test_si1, test_so1, test_si2, test_so2, test_si3, test_so3, test_se, test_mode );
+
+    module b12_SCCOMP_DECOMPRESSOR ( din, dout, sel );
+    module b12_SCCOMP_COMPRESSOR ( din, dout );
+    module b12_DW01_decode_width1 ( A, B );
+    module b12 ( clock, reset, start, k, nloss, nl, speaker, test_si1, test_so1, ...)
+
+    Total cell area:                  2966.000000
+    Total cell area:                  3053.000000
+
+    run/b12_scan.spf:        ScanLength 41;
+    run/b12_scan.spf:        ScanLength 40;
+    run/b12_scan.spf:        ScanLength 40;
+    run/b12_scancompress.spf:        ScanLength 31;
+    run/b12_scancompress.spf:        ScanLength 30;
+    run/b12_scancompress.spf:        ScanLength 30;
+    run/b12_scancompress.spf:        ScanLength 30;
+
+    CHECKPOINT: no error; lengths as predicted; yes;
 
     QUESTIONS
-    Which ports were added? Which one selects the test mode? Are the scan-outs dedicated pins, or shared with functional outputs as in Lab 3?
-    1. 
-
-    Compare the two report_area totals. In Lab 3 the area did not change with scan insertion (the library gives the scan cell the area of the flip-flop): what has been added now?
-    2. 
-
-    report_scan_path prints one test mode: which one, and how many chains does it list? Where will you find the internal chains of the compressed mode (C.2, C.3)?
-    3. 
+    1. these 8 ports were added (as predicted): test_si1, test_so1, test_si2, test_so2, test_si3, test_so3, test_se, test_mode. 'test_mode' selects test mode. Scan-outs are dedicated pins.
+    2. Grep shows that decompressor module compressor module  and the mode select logic has been added. In Lab 3 the area didn't change, because a scan flip-flop has the same area as a normal one in this library.
+    3. It prints internal scan. I think it lists 3 chains, with lengths 41, 40, 40. I dont know where to find internal chains of the compressed mode. The 4 internal chains of the compressed mode are in b12_scancompress.spf (ScanLength) and in the TestMAX log (run_drc / report_scan_chains in C.3).
 
 ### C.2
+    PREDICTION
+    Since it is the same netlist, list of signals (ports), timing and the clocks are the same. Then the values of mode pin (bypass vs. compressed), chains (3 external vs. 4 internal) and description of codec are different (compressed need both compressor and decompressor).
+
+    QUESTIONS
+    1. test_mode=0 in bypass, test_mode=1 in compressed. It is set in test_setup (at the start of the test) and fixed in the four capture/launch procedures, so the mode stays the same for the whole test.
+    2. In compress they only have length because they run from decompressor to compressor, not from pin to pin. sccompin connects scan-in pins to decompressor, sccompout connects scan-out pins to compressor. load_group/unload_group group the pin-side chains used to load data and unload responses, and mode_group the one(s) that load the decompressor's mode.
+    3. Decompressor has 2 modes chosen by test_si3. Which means test_si1 and 2 carries data.
+    4. Yes, both files declares scanenable test_se, which is not declared in b06_scan.spf. Warning M977 corresponds to this. TestMAX knows which pin is the scan enable, so a LOC run on b12 wouldn't give M977, and the tool can hold test_se inactive by itself. On b06 we had to add add_pi_constraints 0 test_se manually.
+    5. It would run witohut problems and we would test the wrong mode without warnings. So we would test bypass mode with 3 chains. Netlist matches so we will get some coverage and patterns, but the results (test cycle, coverage, patterns) are for bypass and not compressed. 
+
 ### C.3
+    PREDICTIONS
+    RESULTS
+    CHECKPOINT
+    QUESTIONS
 ### C.4
 
 
