@@ -1,0 +1,70 @@
+Reading pref.tcl
+
+# 2023.4
+
+# vsim -c -onfinish stop -voptargs="+acc" func.tb_b10_wrapper -do "../func_bist.tcl" -GPHASE_SHIFTER=0 -GCOUNTER_STOP=500 -GGOLDEN_SIGNATURE=X"A88DEC5B" -GLFSR_SEED=1234 
+# Start time: 18:43:34 on Dec 11,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility.
+# ** Note: (vopt-143) Recognized 1 FSM in architecture body "lbist_state_machine(RTL)".
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# //  Questa Sim
+# //  Version 2023.4 linux Oct  9 2023
+# //
+# //  Copyright 1991-2023 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading std.env(body)
+# Loading work.tb_b10_wrapper(tb)#1
+# Loading work.b10_wrapper(rtl)#1
+# Loading work.b10(fast)
+# Loading work.flip_flop_d_reset(behav)#1
+# Loading work.nand_gate(behav)#1
+# Loading work.nand3_gate(behav)#1
+# Loading work.or_gate(behav)#1
+# Loading work.and_gate(behav)#1
+# Loading work.and5_gate(behav)#1
+# Loading work.inv_gate(behav)#1
+# Loading work.nand4_gate(behav)#1
+# Loading work.and3_gate(behav)#1
+# Loading work.or3_gate(behav)#1
+# Loading work.nor4_gate(behav)#1
+# Loading work.or4_gate(behav)#1
+# Loading work.nor_gate(behav)#1
+# Loading work.lbist(rtl)#1
+# Loading work.lbist_controller(rtl)#1
+# Loading work.lbist_state_machine(rtl)#1
+# Loading work.test_counter(rtl)#1
+# Loading work.mux2to1_n(rtl)#1
+# Loading work.tpg(rtl)#1
+# Loading work.lfsr(rtl)#1
+# Loading work.ode(rtl)#1
+# Loading work.misr(rtl)#1
+# do ../func_bist.tcl
+# ** Warning: NUMERIC_STD.">=": metavalue detected, returning FALSE
+#    Time: 0 ns  Iteration: 0  Instance: /tb_b10_wrapper/u_b10_wrapper/lbist_i/controller_i/test_counter_i
+# ** Warning: NUMERIC_STD.">=": metavalue detected, returning FALSE
+#    Time: 0 ns  Iteration: 0  Instance: /tb_b10_wrapper/u_b10_wrapper/lbist_i/controller_i/test_counter_i
+# ** Note: BIST: session of 501 clock cycles (COUNTER_STOP = 500)
+#    Time: 50750 ns  Iteration: 3  Instance: /tb_b10_wrapper
+# ** Note: BIST: golden    = A88DEC5B
+#    Time: 50750 ns  Iteration: 3  Instance: /tb_b10_wrapper
+# ** Note: BIST: result = NOGO
+#    Time: 50750 ns  Iteration: 3  Instance: /tb_b10_wrapper
+# Break in Process line__65 at ../rtl/b10_wrapper_testbench.vhd line 74
+# Stopped at ../rtl/b10_wrapper_testbench.vhd line 74
+# BIST: signature = 481A45EC
+# End time: 18:43:35 on Dec 11,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 3
