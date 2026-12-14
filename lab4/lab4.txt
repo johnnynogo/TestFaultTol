@@ -236,11 +236,39 @@
 
 ### C.3
     PREDICTIONS
-    RESULTS
-    CHECKPOINT
-    QUESTIONS
-### C.4
+    More faults as a decompressor and compressor is added - more gates, more pins, more faults. Compressed will need more patterns because of the test mode itself, as it makes chains share some pins, some combinations wont work together - needs more patterns. Test time/cycles is roughly patterns times length of chain. Though more patterns is needed, since length is shorter with compression, it will need fewer test cycles - compressed needs fewest.
 
+    RESULTS
+    bypass, 3 chains                     6932  6776  0  2  154  0(0/0)  105(105/0)  97.78%  97.75%  4559
+    compressed, 3 x 4                    6932  6874  0  2  56   0(0/0)  115(115/0)  99.19%  99.16%  3945
+    
+    TABLE TO FILL
+    b12, stuck-at	                            scan-in pins   	longest chain	#faults	test_coverage	#patterns	test cycles
+        Lab 3, 1 chain	                            1	            121	        6656	100 %	         107	        13285
+        Lab 3, 4 chains	                            4	            31	        6668	100 %	         110	         3664
+        compressor bypassed (3 chains)	            3               41          6932    97.78%           105             4559
+        compressed (3 → 4 internal chains)          3               31          6932    99.19%           115             3945
+
+    CHECKPOINT
+    everything checked
+
+    QUESTIONS
+    1. There are more faults than in lab 3 because of the compressor and decompressor which adds more gates and pins.
+    2. The faults not detected in bypass are faults on test_mode, decompressor and gate U17. In bypass, test_mode is 0, so sa0 on test_mode cant be excited. Codec is not on scan path so it cannot be controlled or observed. In compressed mode the codec is used and these faults are tested.
+
+### C.4
+    QUESTIONS
+        How many scan-in pins carry data for the chains, and which one selects the mode? Does it agree with C.2?
+        1. 
+
+        In mode 0, which internal chains receive the same bit in the same shift cycle? And in mode 1?
+        2. 
+
+        By hand. In one shift cycle the ATPG needs, at the same depth of the internal chains with output id 0, 2 and 3, the values 1, 0, 0 (the other cells are don't care). Can mode 0 load them? Can mode 1? What does it mean for a test that needs those values (the care bits)? Why does compression work anyway? (Remember from Lab 3 how many cells of a pattern are really needed to detect a fault.)
+        3.
+
+        By hand. In one shift cycle some internal chains carry an error (a value different from the expected one). Which combinations of erroneous chains produce no difference on any scan-out pin (aliasing)? What happens to the three scan-out pins in that shift cycle if chain 1 carries an X?
+        4. 
 
 
 ## Part D - How Much Compression?
