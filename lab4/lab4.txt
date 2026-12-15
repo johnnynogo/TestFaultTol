@@ -258,19 +258,62 @@
 
 ### C.4
     QUESTIONS
-        How many scan-in pins carry data for the chains, and which one selects the mode? Does it agree with C.2?
-        1. 
-
-        In mode 0, which internal chains receive the same bit in the same shift cycle? And in mode 1?
-        2. 
-
-        By hand. In one shift cycle the ATPG needs, at the same depth of the internal chains with output id 0, 2 and 3, the values 1, 0, 0 (the other cells are don't care). Can mode 0 load them? Can mode 1? What does it mean for a test that needs those values (the care bits)? Why does compression work anyway? (Remember from Lab 3 how many cells of a pattern are really needed to detect a fault.)
-        3.
-
-        By hand. In one shift cycle some internal chains carry an error (a value different from the expected one). Which combinations of erroneous chains produce no difference on any scan-out pin (aliasing)? What happens to the three scan-out pins in that shift cycle if chain 1 carries an X?
-        4. 
+        1. 2 scan-in pins carry data for the chains, test_si1 and test_si2. test_si3 selects modes. Yes it agrees with c.2 Q3.
+        2. Mode 0: chains 0 and 3 get the same bit (test_si1), and chains 1 and 2 get the same bit (test_si2).
+           Mode 1: chains 0 and 2 get the same bit (test_si1), and chains 1 and 3 get the same bit (test_si2).
+        3. No for the mode 0 case, output id 0 and 3 makes it impossible. No for mode 1 case, output id 0 and 2 makes it impossible. The test cannot shift that sequence of bits in either mode. Compression works anyways because care bits are rare, from lab 3: to detect its target faults, a pattern only needs a few specific flip-flop values.
+        4. Aliasing: only when all four chains are wrong in the same shift cycle, since every scan-out then sees two errors that cancel. X on chain 1: chain 1 feeds every XOR, so all three scan-outs become X in that cycle and must be masked. Errors on chains 2–4 in that cycle can't be seen.
 
 
 ## Part D - How Much Compression?
 ### D.1
+    PREDICTION
+        Longest internal chain: 5 (ceiling(121/30))
+        Number of data scan-in pins: 4 external chains = 4 scan-in pins. (chain of 30 will still use those pins). 3 for data and 1 for mode
+        Number of modes of the decompressor: 30 pins on 3 chains -> 10 chains per pin -> 10 or more modes.
+        Patterns, coverage and test cycles compared with 3 × 4: more patterns (10 chains share a pin, many more care-bit clashes), worse coverage (same reasoning as for patterns), fewer test cycles.
+    
 ### D.2
+    PREDICTION
+        external × internal	                                          3×4    1×2	1×5	   1×30       4×10   4×30
+        longest internal chain      						          31      61     25      5         13      5  
+        longest bypass chain                                          41     121    121    121         31  31						            
+        compressed test coverage: about 100 %, lower, much lower?     ≈100%	 ≈100%  lower  much lower  lower  much lower
+
+    QUESTIONS
+        1. Only one mode. All internal chains driven by same scan-in pin, in each cycle they get all 0s or 1s. Test coverage makes sense -> more chains shared on one pin, more patterns has to be spread out, more faults may become lost (any fault whose care bits need different values on chains at the same depth can never be loaded).
+
+        2. Configurations by compressed coverage: 1x2, 3x4, 4x10, 1x5, 4x30, 1x30.
+                                                    2,   2,    3,   5,   10,   30.  
+           As coverage goes down, there are fewer data pins per internal chain, i.e. more chains share each pin -> compression costs test coverage.
+
+        3. ranking bypass coverage: 1x2 with lowest amount of faults compared to 4x30 with highest amount of faults. Remembering that more gates and pins (structure) is included with more external/internal chains, there will be more fault points. This also makes sense wrt. C.3 Q2 that faults are not detected on test_mode, decompressor and certain gates. 1x2 most likely has less of these faults while 4x30 has more. 
+
+
+        4. test time reduction: 3x4=1.207, 4x10=2.236, 4x30=5.494
+           test data volume:    3x4: scan=38745 && compress=32085
+                                4x10: scan=39432 && compress=17628
+                                4x30: scan=40548 && compress=7380
+            i see that the bigger deviation (less c_cycles than b_cycles) between the cycles, the bigger the time reduction.
+                3 × 4	1.21	4559/3945 = 1.16
+                4 × 10	2.24	3532/1825 = 1.94
+                4 × 30	5.49	3631/993 = 3.66
+            we see that formula overestimates. 
+        
+        5. From lab 3: b12  4  31  6668  100.00%  110  3551  3664
+        Lab 3, 4 chains: full coverage and no extra logic, but the slowest test.
+        4 × 10: half the test time for about 2 % coverage and some codec area.
+        4 × 30: the fastest, but about 8 % coverage lost. Too much for most products.
+
+        6. It is harder to tell which scan cell captured the wrong value in compressed design. This is possible from bypass mode (In compressed mode each scan-out bit is the XOR of several chains, so a wrong bit could come from any of them, and you can't tell which cell failed. In bypass mode every cell comes out directly, so the failing cell can be identified (diagnosis)). 
+
+### 4.2 Questions for discussion
+    1. In normal operation the circuit never goes through that (V1, V2) pair -> It's not a real failure for normal use. Overtesting is when a test rejects chips that would work correctly in the field, here because LOS tests transitions the chip never makes. It costs yield: good chips are thrown away, which costs money.
+    
+    2. A transition test can pass with the transition on a short path, so it misses small delay defects (which only fail on long, critical paths) and distributed defects (several gates each slightly slow, adding up along a path). The path-delay fault model is needed to target those.
+
+    3. The launch and capture waveform tables must get the functional clock period (shorter than the 100 ns shift period), with the clock edges placed accordingly; the shift table stays slow. The tester must switch timing sets inside a pattern (slow shift, fast launch/capture) and deliver clock pulses at the functional frequency, or the chip must generate them itself, e.g. from an on-chip PLL.
+
+    4. Without compression: L = 10^7/32 = 312500 cycles (about 6.25 ms at 50 MHz). With compression ratio 100: 3200 internal chains, L = 10^7/3200 = 3125 cycles (about 62.5 µs), so 100× faster.
+    
+    5. A lower compression ratio. Transition patterns need more care bits, and with many chains per scan-in pin more of those care-bit combinations clash in the decompressor, costing patterns and coverage. A lower ratio gives each chain more freedom, at the price of longer chains and more test cycles. So it's a trade-off, but transition-heavy designs can't push the ratio as high as stuck-at-only ones.
